@@ -854,7 +854,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   // Digits only, plus a leading "-" so the negative-quantity joke still works
   const quantityInput = document.querySelector("#singleProductQuantityInput");
   quantityInput.addEventListener("input", () => {
-    quantityInput.value = quantityInput.value.replace(/(?!^)-|[^\d-]/g, "");
+    console.log(quantityInput.value);
+    quantityInput.value = quantityInput.value.replace(/[^0-9.]/g, "");
+    // Code was taken from https://stackoverflow.com/questions/4572194/regex-to-replace-everything-except-numbers-and-a-decimal-point
   });
   document
     .querySelector("#singleProductAddButton")
