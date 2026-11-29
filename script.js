@@ -392,6 +392,20 @@ function addSingleProductToCart() {
   }
   updateCartCount();
   input.value = 1;
+  document.querySelector("#singleProductView").close();
+  showToast(
+    `Added ${quantity} ${quantity === 1 ? "item" : "items"} to your cart: ${currentProduct.title}`,
+  );
+}
+
+let toastTimer = null;
+
+function showToast(message) {
+  const toast = document.querySelector("#toast");
+  toast.textContent = message;
+  toast.classList.add("showToast");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("showToast"), 3000);
 }
 
 function changeSingleProductQuantity(step) {
@@ -558,8 +572,8 @@ function updateSummary() {
 function checkout() {
   cart = [];
   updateCartCount();
-  alert("Your order was placed successfully!");
   homeView();
+  showToast("Your order was placed successfully!");
 }
 
 function cartView() {
