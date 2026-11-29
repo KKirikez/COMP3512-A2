@@ -37,16 +37,13 @@ function renderView(view) {
   });
   document.querySelector(`#${view}`).classList.remove("hidden");
 
-  const navButtons = {
-    homeView: "#homeButton",
-    browseView: "#browseButton",
-    shoppingCartView: "#cartButton",
-  };
-  Object.entries(navButtons).forEach(([viewId, buttonId]) => {
-    document
-      .querySelector(buttonId)
-      .classList.toggle("activeNav", viewId === view);
-  });
+  const homeView = "#homeButton"
+  const browseView = "#browseButton"
+  const shoppingCartView = "#cartButton"
+  
+  homeView.classList.toggle("activeNav", viewId === view);
+  browseView.classList.toggle("activeNav", viewId === view);
+  shoppingCartView.classList.toggle("activeNav", viewId === view);
 }
 
 // Run when adding to cart. Updates count in header and saves contents to local storage
