@@ -190,6 +190,45 @@ hr {
   pointer-events: none;
 }
 
+#noResults {
+  margin: 10px;
+  padding: 48px 32px;
+  border: 2px solid #141414;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+#noResults h3 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+#noResults p {
+  margin: 0;
+}
+
+#noResultsClear {
+  height: 48px;
+  padding: 0 22px;
+  border: none;
+  background-color: #e34923;
+  color: white;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+#noResultsClear:hover {
+  background-color: #141414;
+}
+
 #activeFilters {
   display: flex;
   flex-wrap: wrap;
@@ -582,8 +621,42 @@ hr {
   gap: 16px;
 }
 
-#singleProductPurchaseBox p {
-  margin: 0 0 8px;
+#singleProductQuantity {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#singleProductQuantity label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5c574e;
+}
+
+#singleProductQuantity .qtyButton,
+#singleProductQuantity .qtyValue {
+  height: 48px;
+}
+
+#singleProductQuantity .qtyButton {
+  width: 48px;
+}
+
+#singleProductQuantityInput {
+  width: 64px;
+  margin: 0;
+  padding: 0;
+  border-left: 0;
+  border-right: 0;
+  border-radius: 0;
+  background-color: #f2efe7;
+  color: #141414;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
 }
 
 .icon {
@@ -665,8 +738,42 @@ hr {
   gap: 6px;
   height: 30px;
   padding: 0 10px;
+  border: none;
+  background-color: #e34923;
+  color: white;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   cursor: pointer;
-  background-color: #bebebe;
+}
+
+.addButton .icon {
+  filter: invert(1);
+}
+
+.addButton:hover {
+  background-color: #141414;
+}
+
+#singleProductAddButton {
+  flex: 1 1 200px;
+  height: 48px;
+  padding: 0 22px;
+  border: none;
+  background-color: #e34923;
+  color: white;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+#singleProductAddButton:hover {
+  background-color: #141414;
 }
 
 .thumbnail {
@@ -842,6 +949,15 @@ hr {
 }
 
 .checkoutField label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5c574e;
+}
+
+#freeShippingLabel {
+  margin: 0;
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.08em;
