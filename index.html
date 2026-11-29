@@ -16,15 +16,12 @@
       <div id="centreButtons">
         <button id="homeButton">
           <h3>HOME</h3>
-          <!-- <img class="icon" src="assets/home.svg" /> -->
         </button>
         <button id="browseButton">
           <h3>BROWSE</h3>
-          <!-- <img class="icon" src="assets/browse.svg" /> -->
         </button>
         <button id="aboutButton">
           <h3>ABOUT</h3>
-          <!-- <img class="icon" src="assets/about.svg" /> -->
         </button>
       </div>
       <button id="cartButton">
@@ -49,13 +46,24 @@
           <aside id="sidePanel">
             <h2>FILTER</h2>
             <hr />
-            <h3>NAME</h3>
-            <input id="sidebarSearch" type="text" placeholder="Search" />
+            <button class="accordionHeader" aria-expanded="true" aria-controls="nameSection">
+              <span>Name</span><span class="accordionSign" aria-hidden="true"></span>
+            </button>
+            <div id="nameSection" class="accordionBody">
+              <input id="sidebarSearch" type="text" placeholder="Search" />
+            </div>
             <hr />
-            <h3>CATEGORY</h3>
-            <div id="categoryFilters"></div>
+            <button class="accordionHeader" aria-expanded="true" aria-controls="categorySection">
+              <span>Category</span><span class="accordionSign" aria-hidden="true"></span>
+            </button>
+            <div id="categorySection" class="accordionBody">
+              <div id="categoryFilters"></div>
+            </div>
             <hr />
-            <h3>RATING</h3>
+            <button class="accordionHeader" aria-expanded="true" aria-controls="ratingSection">
+              <span>Rating</span><span class="accordionSign" aria-hidden="true"></span>
+            </button>
+            <div id="ratingSection" class="accordionBody">
             <div id="ratingSliderBox">
               <input
                 id="ratingSlider"
@@ -76,12 +84,17 @@
               <div id="ratingThumb"></div>
             </div>
             <div id="ratingDisplay"></div>
+            </div>
             <hr />
-            <h3>Price</h3>
-            <div id="priceFilters">
-              <input id="minPrice" type="number" min="0" placeholder="Min $" />
-              <span>to</span>
-              <input id="maxPrice" type="number" min="0" placeholder="Max $" />
+            <button class="accordionHeader" aria-expanded="true" aria-controls="priceSection">
+              <span>Price</span><span class="accordionSign" aria-hidden="true"></span>
+            </button>
+            <div id="priceSection" class="accordionBody">
+              <div id="priceFilters">
+                <input id="minPrice" type="number" min="0" placeholder="Min $" />
+                <span>to</span>
+                <input id="maxPrice" type="number" min="0" placeholder="Max $" />
+              </div>
             </div>
           </aside>
           <div id="items">
@@ -178,7 +191,7 @@
               </div>
             </div>
           </div>
-          <div id="singleProductDetails">
+          <div>
             <div id="singleProductTabs" role="tablist">
               <button
                 id="specsTab"
@@ -222,8 +235,8 @@
                   <dd id="specReturns">Return policy</dd>
                 </div>
                 <div class="specRow">
-                  <dt>Minimum order</dt>
-                  <dd id="specMinimumOrder">Units</dd>
+                  <dt>Rating</dt>
+                  <dd id="specRating">Rating</dd>
                 </div>
               </dl>
             </div>

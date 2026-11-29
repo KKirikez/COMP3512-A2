@@ -43,8 +43,40 @@ hr {
   overflow-y: auto;
 }
 
-#sidePanel h3 {
-  margin-top: 0;
+.accordionHeader {
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 0;
+  background: none;
+  color: #141414;
+  font: inherit;
+  font-size: 1.17em;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.accordionSign {
+  width: 24px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.accordionHeader[aria-expanded="true"] .accordionSign::before {
+  content: "−";
+}
+
+.accordionHeader[aria-expanded="false"] .accordionSign::before {
+  content: "+";
+}
+
+.accordionBody {
+  padding: 8px 0 4px;
 }
 
 #ratingSliderBox {
@@ -318,9 +350,6 @@ hr {
   justify-self: start;
 }
 
-#navbar #cartButton {
-  justify-self: end;
-}
 
 #centreButtons {
   height: 2.5rem;
@@ -344,6 +373,7 @@ hr {
 }
 
 #navbar #cartButton {
+  justify-self: end;
   width: auto;
   padding: 0 calc((2.5rem - 26px) / 2);
 }

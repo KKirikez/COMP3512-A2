@@ -117,9 +117,7 @@ function getCategories() {
 }
 
 function formatCategory(category) {
-  let text = category.replace(/-/g, " ");
-  text = text.charAt(0).toUpperCase() + text.slice(1);
-  return text.replace(/\b\w/g, (c) => c.toUpperCase());
+  return category.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
 function buildCategoryFilters() {
@@ -186,7 +184,8 @@ function renderFilterChips() {
 
   const ratingSlider = document.querySelector("#ratingSlider");
   if (Number(ratingSlider.value) > 1) {
-    addChip(`${ratingSlider.value}+ stars`, () => {
+    const plus = ratingSlider.value === "5" ? "" : "+";
+    addChip(`${ratingSlider.value}${plus} stars`, () => {
       ratingSlider.value = 1;
       updateRatingDisplay();
     });
@@ -221,7 +220,6 @@ function clearAllFilters() {
 }
 
 function browseView() {
-  console.log("browse");
   renderView("browseView");
 
   const selectedCategories = [
@@ -280,7 +278,6 @@ function browseView() {
     categoryBoxes.set(category, categoryBox);
     itemBoxes.appendChild(categoryBox);
   });
-  console.log(categories);
 
   products.forEach((product) => {
     categoryBoxes.get(product.category).appendChild(createProductCard(product));
@@ -347,7 +344,6 @@ function createProductCard(product) {
     e.stopPropagation();
     cart.push(product);
     updateCartCount();
-    console.log(cart);
   });
 
   productCard.addEventListener("click", () => {
@@ -385,7 +381,6 @@ function addSingleProductToCart() {
   const input = document.querySelector("#singleProductQuantityInput");
   const quantity = Number(input.value);
   if (quantity < 0) {
-    console.log(input);
     alert(
       `We are going to come to your house and steal ${Math.abs(quantity)} ${currentProduct.title}'s now`,
     );
@@ -451,9 +446,10 @@ async function showSingleProduct(id) {
 
   const categories = document.querySelector("#singleProductCategories");
   categories.innerHTML = "";
-  const labels = [
-    ...new Set([product.category, ...product.tags].map(formatCategory)),
-  ];
+  const category = formatCategory(product.category);
+  const labels = product.tags
+    .map(formatCategory)
+    .filter((label) => label !== category);
   labels.forEach((label) => {
     const tagText = document.createElement("p");
     tagText.textContent = label;
@@ -480,8 +476,7 @@ function fillSpecs(product) {
   document.querySelector("#specShipping").textContent =
     product.shippingInformation;
   document.querySelector("#specReturns").textContent = product.returnPolicy;
-  document.querySelector("#specMinimumOrder").textContent =
-    `${product.minimumOrderQuantity} units`;
+  document.querySelector("#specRating").textContent = `${product.rating} / 5`;
 }
 
 function fillReviews(product) {
@@ -698,6 +693,15 @@ document.addEventListener("DOMContentLoaded", async () => {
   logoButton.addEventListener("click", homeView);
   browseButton.addEventListener("click", browseView);
   buildCategoryFilters();
+  document.querySelectorAll(".accordionHeader").forEach((header) => {
+    header.addEventListener("click", () => {
+      const open = header.getAttribute("aria-expanded") === "true";
+      header.setAttribute("aria-expanded", !open);
+      document
+        .querySelector(`#${header.getAttribute("aria-controls")}`)
+        .classList.toggle("hidden", open);
+    });
+  });
   updateRatingDisplay();
   document.querySelector("#ratingSlider").addEventListener("input", () => {
     updateRatingDisplay();
