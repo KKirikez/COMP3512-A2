@@ -11,12 +11,23 @@ function renderView(view) {
   if (viewElement) {
     viewElement.classList.remove("hidden");
   }
+
+  const navButtons = {
+    homeView: "#homeButton",
+    browseView: "#browseButton",
+    shoppingCartView: "#cartButton",
+  };
+  Object.entries(navButtons).forEach(([viewId, buttonId]) => {
+    document
+      .querySelector(buttonId)
+      .classList.toggle("activeNav", viewId === view);
+  });
 }
 
 function updateCartCount() {
   const cartCount = document.querySelector("#cartCount");
   cartCount.textContent = cart.length;
-  cartCount.classList.toggle("hidden", cart.length === 0);
+  cartCount.classList.toggle("invisible", cart.length === 0);
 }
 
 function createStars(rating) {
@@ -72,7 +83,9 @@ function createFeaturedCard(product) {
     ? `The ${product.title} from ${product.brand}!`
     : `The ${product.title}!`;
   price.textContent = `$${product.price.toFixed(2)}`;
-  buyButton.textContent = "BUY IT NOW";
+  const buyButtonText = document.createElement("h3");
+  buyButtonText.textContent = "BUY IT NOW";
+  buyButton.appendChild(buyButtonText);
   buyButton.addEventListener("click", () => {
     cart.push(product);
     cartView();

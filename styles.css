@@ -1,5 +1,5 @@
 body {
-  --navbar-height: 3rem;
+  --navbar-height: 5rem;
   --footer-height: 3rem;
   font-family:
     ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", "Courier New",
@@ -161,18 +161,40 @@ body {
   align-items: center;
   justify-content: center;
   gap: 6px;
+  background-color: transparent;
+  color: black;
+  border: none;
+  cursor: pointer;
+}
+
+#navbar #cartButton {
+  width: auto;
+  padding: 0 calc((2.5rem - 26px) / 2);
+}
+
+#cartButton .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+#navbar button.activeNav {
+  background-color: black;
+  color: white;
+}
+
+#navbar button.activeNav .icon {
+  filter: invert(1);
 }
 
 #cartCount {
-  min-width: 20px;
-  height: 20px;
-  padding: 0 4px;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 8px;
   box-sizing: border-box;
-  border-radius: 10px;
-  background-color: #000000;
+  background-color: #e34923;
   color: white;
-  font-size: 12px;
-  line-height: 20px;
+  font-size: 14px;
+  line-height: 26px;
   text-align: center;
 }
 
@@ -235,7 +257,7 @@ body {
   object-fit: contain;
 }
 
-.featuredCard h3 {
+.featuredCard > h3 {
   margin-bottom: 0;
   text-align: center;
   line-height: 1.3em;
@@ -245,9 +267,20 @@ body {
 
 .buyNowButton {
   margin-top: 12px;
-  padding: 10px 24px;
+  height: 2.5rem;
+  padding: 0 24px;
   font-weight: bold;
+  background-color: #e34923;
+  color: white;
+  border: none;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.buyNowButton h3 {
+  margin: 0;
 }
 
 #singleProduct {
@@ -499,4 +532,8 @@ footer h3 {
 
 .hidden {
   display: none !important;
+}
+
+.invisible {
+  visibility: hidden;
 }
