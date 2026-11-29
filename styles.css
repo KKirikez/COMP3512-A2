@@ -82,7 +82,7 @@ body {
 
 #title {
   padding: 10px;
-  background-color: #f2f2f2;
+  background-color: #f2ede5;
   border-radius: 1rem;
 }
 
@@ -94,12 +94,46 @@ body {
 }
 
 #browseHeader h2 {
-  padding-left: 3rem;
   margin-right: auto;
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+#sortLabel {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5c574e;
+}
+
+#sortSelectBox {
+  position: relative;
+  display: flex;
+  align-items: center;
 }
 
 #sortSelect {
-  height: 2rem;
+  appearance: none;
+  border: 2px solid #141414;
+  border-radius: 0;
+  background-color: #f2efe7;
+  font: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  height: 44px;
+  padding: 0 40px 0 14px;
+  color: #141414;
+  cursor: pointer;
+}
+
+#sortSelectBox svg {
+  position: absolute;
+  right: 12px;
+  pointer-events: none;
 }
 
 #clearSort {

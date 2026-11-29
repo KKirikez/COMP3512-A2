@@ -72,7 +72,8 @@
             <div id="title">
               <div id="browseHeader">
                 <h2>Browse</h2>
-                <label for="sortSelect">Sort by</label>
+                <label id="sortLabel" for="sortSelect">Sort by</label>
+                <div id="sortSelectBox">
                 <select id="sortSelect">
                   <option value="">Category</option>
                   <option value="title-asc">Name (A-Z)</option>
@@ -86,6 +87,8 @@
                   <option value="size-asc">Size (Small to Large)</option>
                   <option value="size-desc">Size (Large to Small)</option>
                 </select>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.5" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg>
+                </div>
                 <button id="clearSort">Clear</button>
               </div>
               <div id="itemBoxes"></div>
