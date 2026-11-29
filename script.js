@@ -425,9 +425,6 @@ function addSingleProductToCart() {
   const input = document.querySelector("#singleProductQuantityInput");
   const quantity = Number(input.value);
   if (quantity < 0) {
-    alert(
-      `We are going to come to your house and steal ${Math.abs(quantity)} ${currentProduct.title}'s now`,
-    );
     return;
   }
   if (!Number.isInteger(quantity) || quantity < 1) {
@@ -839,7 +836,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   document
     .querySelector("#singleProductQuantityUp")
     .addEventListener("click", () => changeSingleProductQuantity(1));
-  // Digits only, plus a leading "-" so the negative-quantity joke still works
   const quantityInput = document.querySelector("#singleProductQuantityInput");
   quantityInput.addEventListener("input", () => {
     console.log(quantityInput.value);
