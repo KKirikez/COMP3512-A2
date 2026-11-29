@@ -114,7 +114,7 @@
               <div id="itemBoxes"></div>
               <div id="noResults" class="hidden">
                 <h3>No matches</h3>
-                <p>No products fit every filter you picked. Remove one, or start over.</p>
+                <p>No matching products. Remove a filter.</p>
               </div>
             </div>
           </div>
@@ -150,9 +150,27 @@
                 <div id="singleProductQuantity">
                   <label for="singleProductQuantityInput">Quantity</label>
                   <div class="qtyBox">
-                    <button id="singleProductQuantityDown" class="qtyButton" aria-label="Decrease quantity">−</button>
-                    <input id="singleProductQuantityInput" class="qtyValue" type="text" inputmode="numeric" value="1" />
-                    <button id="singleProductQuantityUp" class="qtyButton" aria-label="Increase quantity">+</button>
+                    <button
+                      id="singleProductQuantityDown"
+                      class="qtyButton"
+                      aria-label="Decrease quantity"
+                    >
+                      −
+                    </button>
+                    <input
+                      id="singleProductQuantityInput"
+                      class="qtyValue"
+                      type="text"
+                      inputmode="numeric"
+                      value="1"
+                    />
+                    <button
+                      id="singleProductQuantityUp"
+                      class="qtyButton"
+                      aria-label="Increase quantity"
+                    >
+                      +
+                    </button>
                   </div>
                 </div>
                 <button id="singleProductAddButton">Add to Cart</button>
@@ -177,54 +195,54 @@
         </div>
         <div id="cartList"></div>
         <div id="checkoutCalculations">
-            <section id="checkoutShipping" class="checkoutBox">
-              <h2>Shipping</h2>
-              <div class="checkoutField">
-                <label for="shippingSelect">Method</label>
-                <div class="checkoutSelect">
-                  <select name="shipping" id="shippingSelect">
-                    <option value="standard">Standard</option>
-                    <option value="express">Express</option>
-                    <option value="priority">Priority</option>
-                  </select>
-                  <img src="assets/down_arrow.svg" alt="" />
-                </div>
+          <section id="checkoutShipping" class="checkoutBox">
+            <h2>Shipping</h2>
+            <div class="checkoutField">
+              <label for="shippingSelect">Method</label>
+              <div class="checkoutSelect">
+                <select name="shipping" id="shippingSelect">
+                  <option value="standard">Standard</option>
+                  <option value="express">Express</option>
+                  <option value="priority">Priority</option>
+                </select>
+                <img src="assets/down_arrow.svg" alt="" />
               </div>
-              <div class="checkoutField">
-                <label for="countrySelect">Destination</label>
-                <div class="checkoutSelect">
-                  <select name="country" id="countrySelect">
-                    <option value="canada">Canada</option>
-                    <option value="american">United States</option>
-                    <option value="international">International</option>
-                  </select>
-                  <img src="assets/down_arrow.svg" alt="" />
-                </div>
+            </div>
+            <div class="checkoutField">
+              <label for="countrySelect">Destination</label>
+              <div class="checkoutSelect">
+                <select name="country" id="countrySelect">
+                  <option value="canada">Canada</option>
+                  <option value="american">United States</option>
+                  <option value="international">International</option>
+                </select>
+                <img src="assets/down_arrow.svg" alt="" />
               </div>
-              <p id="freeShippingLabel">Free shipping on orders over $500</p>
-            </section>
-            <section id="checkoutSummary" class="checkoutBox">
-              <h2>Summary</h2>
-              <table id="summaryTable">
-                <tr>
-                  <td>Merchandise</td>
-                  <td id="summaryMerchandise">$0.00</td>
-                </tr>
-                <tr>
-                  <td>Shipping</td>
-                  <td id="summaryShipping">$0.00</td>
-                </tr>
-                <tr>
-                  <td>Tax</td>
-                  <td id="summaryTax">$0.00</td>
-                </tr>
-                <tr>
-                  <th>Total</th>
-                  <th id="summaryTotal">$0.00</th>
-                </tr>
-              </table>
-              <button id="checkoutButton">Checkout</button>
-            </section>
+            </div>
+            <p id="freeShippingLabel">Free shipping on orders over $500</p>
+          </section>
+          <section id="checkoutSummary" class="checkoutBox">
+            <h2>Summary</h2>
+            <table id="summaryTable">
+              <tr>
+                <td>Merchandise</td>
+                <td id="summaryMerchandise">$0.00</td>
+              </tr>
+              <tr>
+                <td>Shipping</td>
+                <td id="summaryShipping">$0.00</td>
+              </tr>
+              <tr>
+                <td>Tax</td>
+                <td id="summaryTax">$0.00</td>
+              </tr>
+              <tr>
+                <th>Total</th>
+                <th id="summaryTotal">$0.00</th>
+              </tr>
+            </table>
+            <button id="checkoutButton">Checkout</button>
+          </section>
         </div>
       </div>
     </div>
