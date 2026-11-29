@@ -46,54 +46,84 @@
           <aside id="sidePanel">
             <h2>FILTER</h2>
             <hr />
-            <button class="accordionHeader" aria-expanded="true" aria-controls="nameSection">
-              <span>Name</span><span class="accordionSign" aria-hidden="true"></span>
+            <button
+              class="accordionHeader"
+              aria-expanded="true"
+              aria-controls="nameSection"
+            >
+              <span>Name</span
+              ><span class="accordionSign" aria-hidden="true"></span>
             </button>
             <div id="nameSection" class="accordionBody">
               <input id="sidebarSearch" type="text" placeholder="Search" />
             </div>
             <hr />
-            <button class="accordionHeader" aria-expanded="true" aria-controls="categorySection">
-              <span>Category</span><span class="accordionSign" aria-hidden="true"></span>
+            <button
+              class="accordionHeader"
+              aria-expanded="true"
+              aria-controls="categorySection"
+            >
+              <span>Category</span
+              ><span class="accordionSign" aria-hidden="true"></span>
             </button>
             <div id="categorySection" class="accordionBody">
               <div id="categoryFilters"></div>
             </div>
             <hr />
-            <button class="accordionHeader" aria-expanded="true" aria-controls="ratingSection">
-              <span>Rating</span><span class="accordionSign" aria-hidden="true"></span>
+            <button
+              class="accordionHeader"
+              aria-expanded="true"
+              aria-controls="ratingSection"
+            >
+              <span>Rating</span
+              ><span class="accordionSign" aria-hidden="true"></span>
             </button>
             <div id="ratingSection" class="accordionBody">
-            <div id="ratingSliderBox">
-              <input
-                id="ratingSlider"
-                type="range"
-                min="1"
-                max="5"
-                step="1"
-                value="1"
-                aria-label="Minimum rating"
-              />
-              <div id="ratingTrack">
-                <span class="ratingTick" style="--pos: 0"></span>
-                <span class="ratingTick" style="--pos: 0.25"></span>
-                <span class="ratingTick" style="--pos: 0.5"></span>
-                <span class="ratingTick" style="--pos: 0.75"></span>
-                <span class="ratingTick" style="--pos: 1"></span>
+              <div id="ratingSliderBox">
+                <input
+                  id="ratingSlider"
+                  type="range"
+                  min="1"
+                  max="5"
+                  step="1"
+                  value="1"
+                  aria-label="Minimum rating"
+                />
+                <div id="ratingTrack">
+                  <span class="ratingTick" style="--pos: 0"></span>
+                  <span class="ratingTick" style="--pos: 0.25"></span>
+                  <span class="ratingTick" style="--pos: 0.5"></span>
+                  <span class="ratingTick" style="--pos: 0.75"></span>
+                  <span class="ratingTick" style="--pos: 1"></span>
+                </div>
+                <div id="ratingThumb"></div>
               </div>
-              <div id="ratingThumb"></div>
-            </div>
-            <div id="ratingDisplay"></div>
+              <div id="ratingDisplay"></div>
             </div>
             <hr />
-            <button class="accordionHeader" aria-expanded="true" aria-controls="priceSection">
-              <span>Price</span><span class="accordionSign" aria-hidden="true"></span>
+            <button
+              class="accordionHeader"
+              aria-expanded="true"
+              aria-controls="priceSection"
+            >
+              <span>Price</span
+              ><span class="accordionSign" aria-hidden="true"></span>
             </button>
             <div id="priceSection" class="accordionBody">
               <div id="priceFilters">
-                <input id="minPrice" type="number" min="0" placeholder="Min $" />
+                <input
+                  id="minPrice"
+                  type="number"
+                  min="0"
+                  placeholder="Min $"
+                />
                 <span>to</span>
-                <input id="maxPrice" type="number" min="0" placeholder="Max $" />
+                <input
+                  id="maxPrice"
+                  type="number"
+                  min="0"
+                  placeholder="Max $"
+                />
               </div>
             </div>
           </aside>
@@ -255,12 +285,19 @@
           <h1>Cart</h1>
           <span id="cartItemCount">0 items</span>
         </div>
-        <div class="cartRow cartHeader">
+        <div id="cartHeader" class="cartRow cartHeader">
           <span>Item</span>
           <span></span>
           <span class="alignRight">Price</span>
           <span>Quantity</span>
           <span class="alignRight">Subtotal</span>
+        </div>
+        <div id="emptyCart" class="hidden">
+          <h3>Your cart is empty</h3>
+          <p>
+            You made the cart sad. All it wants to do is hold your products and
+            you left it empty. Go buy something .
+          </p>
         </div>
         <div id="cartList"></div>
         <div id="checkoutCalculations">

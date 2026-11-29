@@ -224,6 +224,14 @@ hr {
 
 #noResults {
   margin: 10px;
+}
+
+#emptyCart {
+  margin: 0 5%;
+}
+
+#noResults,
+#emptyCart {
   padding: 48px 32px;
   border: 2px solid #141414;
   display: flex;
@@ -232,14 +240,16 @@ hr {
   gap: 16px;
 }
 
-#noResults h3 {
+#noResults h3,
+#emptyCart h3 {
   margin: 0;
   font-size: 28px;
   font-weight: 900;
   text-transform: uppercase;
 }
 
-#noResults p {
+#noResults p,
+#emptyCart p {
   margin: 0;
 }
 
@@ -349,7 +359,6 @@ hr {
 #navbar #logo {
   justify-self: start;
 }
-
 
 #centreButtons {
   height: 2.5rem;
@@ -1257,6 +1266,7 @@ hr {
   display: flex;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
 }
 
 #aboutDialog::backdrop {

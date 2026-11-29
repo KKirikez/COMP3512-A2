@@ -1,10 +1,16 @@
 const PRODUCTS_URL = "https://dummyjson.com/products?limit=100";
 
-let data = { products: [] };
+let allProducts = [];
 
 async function loadProducts() {
+  const stored = localStorage.getItem("products");
+  if (stored) {
+    allProducts = JSON.parse(stored);
+    return;
+  }
   const response = await fetch(PRODUCTS_URL);
-  data = await response.json();
+  allProducts = (await response.json()).products;
+  localStorage.setItem("products", JSON.stringify(allProducts));
 }
 
 let cart = [];
@@ -58,7 +64,7 @@ function createStars(rating) {
 }
 
 function pickRandomProducts(count) {
-  const remaining = [...data.products];
+  const remaining = [...allProducts];
   const picked = [];
   while (picked.length < count) {
     const index = Math.floor(Math.random() * remaining.length);
@@ -113,7 +119,7 @@ function homeView() {
   });
 }
 function getCategories() {
-  return [...new Set(data.products.map((p) => p.category))];
+  return [...new Set(allProducts.map((p) => p.category))];
 }
 
 function formatCategory(category) {
@@ -225,7 +231,7 @@ function browseView() {
   const selectedCategories = [
     ...document.querySelectorAll("#categoryFilters input:checked"),
   ].map((input) => input.value);
-  let products = data.products;
+  let products = allProducts;
   if (selectedCategories.length > 0) {
     products = products.filter((p) => selectedCategories.includes(p.category));
   }
@@ -588,6 +594,12 @@ function cartView() {
 
   document.querySelector("#cartItemCount").textContent =
     cart.length === 1 ? "1 item" : `${cart.length} items`;
+  document
+    .querySelector("#emptyCart")
+    .classList.toggle("hidden", cart.length > 0);
+  document
+    .querySelector("#cartHeader")
+    .classList.toggle("hidden", cart.length === 0);
 
   updateSummary();
 
