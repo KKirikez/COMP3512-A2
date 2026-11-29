@@ -7,10 +7,7 @@ function renderView(view) {
   views.forEach((v) => {
     v.classList.add("hidden");
   });
-  const viewElement = document.querySelector(`#${view}`);
-  if (viewElement) {
-    viewElement.classList.remove("hidden");
-  }
+  document.querySelector(`#${view}`).classList.remove("hidden");
 
   const navButtons = {
     homeView: "#homeButton",
@@ -56,7 +53,7 @@ function createStars(rating) {
 function pickRandomProducts(count) {
   const remaining = [...data.products];
   const picked = [];
-  while (picked.length < count && remaining.length > 0) {
+  while (picked.length < count) {
     const index = Math.floor(Math.random() * remaining.length);
     picked.push(remaining.splice(index, 1)[0]);
   }
@@ -456,9 +453,6 @@ function updateSummary() {
 }
 
 function checkout() {
-  if (cart.length === 0) {
-    return;
-  }
   cart = [];
   updateCartCount();
   alert("Your order was placed successfully!");
@@ -514,10 +508,10 @@ function cartView() {
     removeButton.setAttribute("aria-label", `Decrease quantity of ${product.title}`);
     addButton.setAttribute("aria-label", `Increase quantity of ${product.title}`);
     removeButton.addEventListener("click", () => {
-      const index = cart.findLastIndex((item) => item.id === product.id);
-      if (index !== -1) {
-        cart.splice(index, 1);
-      }
+      cart.splice(
+        cart.findLastIndex((item) => item.id === product.id),
+        1,
+      );
       cartView();
     });
     addButton.textContent = "+";
