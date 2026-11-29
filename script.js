@@ -440,8 +440,82 @@ function showSingleProduct(product) {
   document.querySelector("#singleProductDescription").textContent =
     product.description;
   document.querySelector("#singleProductQuantityInput").value = 1;
+  fillSpecs(product);
+  fillReviews(product);
+  showProductTab("specs");
 
   document.querySelector("#singleProductView").showModal();
+}
+
+function fillSpecs(product) {
+  const { width, height, depth } = product.dimensions;
+  document.querySelector("#specWeight").textContent = `${product.weight} kg`;
+  document.querySelector("#specDimensions").textContent =
+    `${width} W / ${height} H / ${depth} D cm`;
+  document.querySelector("#specWarranty").textContent =
+    product.warrantyInformation;
+  document.querySelector("#specShipping").textContent =
+    product.shippingInformation;
+  document.querySelector("#specReturns").textContent = product.returnPolicy;
+  document.querySelector("#specMinimumOrder").textContent =
+    `${product.minimumOrderQuantity} units`;
+}
+
+function fillReviews(product) {
+  document.querySelector("#reviewsTab").textContent =
+    `Reviews (${product.reviews.length})`;
+
+  const reviewList = document.querySelector("#reviewList");
+  reviewList.innerHTML = "";
+  product.reviews.forEach((review) => {
+    const item = document.createElement("li");
+    const author = document.createElement("div");
+    const name = document.createElement("span");
+    const date = document.createElement("span");
+    const body = document.createElement("div");
+    const comment = document.createElement("p");
+
+    item.classList.add("review");
+    author.classList.add("reviewAuthor");
+    name.classList.add("reviewName");
+    date.classList.add("reviewDate");
+    body.classList.add("reviewBody");
+    comment.classList.add("reviewComment");
+
+    name.textContent = review.reviewerName;
+    date.textContent = new Date(review.date).toLocaleDateString("en-CA", {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    });
+    comment.textContent = review.comment;
+
+    author.appendChild(name);
+    author.appendChild(date);
+    body.appendChild(createStars(review.rating));
+    body.appendChild(comment);
+    item.appendChild(author);
+    item.appendChild(body);
+    reviewList.appendChild(item);
+  });
+}
+
+function showProductTab(tab) {
+  const showSpecs = tab === "specs";
+  const specsTab = document.querySelector("#specsTab");
+  const reviewsTab = document.querySelector("#reviewsTab");
+
+  specsTab.classList.toggle("activeTab", showSpecs);
+  reviewsTab.classList.toggle("activeTab", !showSpecs);
+  specsTab.setAttribute("aria-selected", showSpecs);
+  reviewsTab.setAttribute("aria-selected", !showSpecs);
+
+  document
+    .querySelector("#singleProductSpecs")
+    .classList.toggle("hidden", !showSpecs);
+  document
+    .querySelector("#singleProductReviews")
+    .classList.toggle("hidden", showSpecs);
 }
 function groupCart() {
   const grouped = new Map();
@@ -665,6 +739,12 @@ document.addEventListener("DOMContentLoaded", () => {
   document
     .querySelector("#singleProductAddButton")
     .addEventListener("click", addSingleProductToCart);
+  document
+    .querySelector("#specsTab")
+    .addEventListener("click", () => showProductTab("specs"));
+  document
+    .querySelector("#reviewsTab")
+    .addEventListener("click", () => showProductTab("reviews"));
   const singleProductView = document.querySelector("#singleProductView");
   singleProductView.addEventListener("click", (e) => {
     if (e.target === singleProductView) {
