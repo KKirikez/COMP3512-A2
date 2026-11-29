@@ -45,9 +45,54 @@ hr {
   margin-top: 0;
 }
 
+#ratingSliderBox {
+  --thumb: 20px;
+  --pos: 0;
+  position: relative;
+  height: 28px;
+}
+
 #ratingSlider {
+  position: absolute;
+  inset: 0;
   width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
   cursor: pointer;
+  z-index: 1;
+}
+
+#ratingTrack {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 8px;
+  transform: translateY(-50%);
+  background-color: #dcd8cf;
+}
+
+.ratingTick {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--pos));
+  width: 2px;
+  height: 14px;
+  background-color: #141414;
+  transform: translate(-50%, -50%);
+}
+
+#ratingThumb {
+  position: absolute;
+  top: 50%;
+  left: calc((100% - var(--thumb)) * var(--pos));
+  width: var(--thumb);
+  height: var(--thumb);
+  background-color: #e34923;
+  transform: translateY(-50%);
+  transition: left 0.12s ease-out;
+  pointer-events: none;
 }
 
 #ratingDisplay {
@@ -525,6 +570,17 @@ hr {
   flex-direction: column;
 }
 
+#shoppingCartView > .cartHeader,
+#cartList {
+  padding-left: 5%;
+  padding-right: 5%;
+  scrollbar-gutter: stable;
+}
+
+#shoppingCartView > .cartHeader {
+  overflow-y: hidden;
+}
+
 #cartList {
   flex: 1;
   min-height: 0;
@@ -532,6 +588,8 @@ hr {
 }
 
 #checkoutCalculations {
+  padding-left: 5%;
+  padding-right: 5%;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
@@ -563,9 +621,20 @@ hr {
 
 #aboutDialog {
   max-width: 500px;
-  padding: 20px 30px;
+  padding: 20px 30px 30px;
   border: none;
   border-radius: 8px;
+  background-color: #f2ede5;
+}
+
+#closeAbout {
+  background-color: #e34923;
+  border: none;
+  width: 7rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 #aboutDialog::backdrop {

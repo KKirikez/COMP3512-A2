@@ -135,6 +135,9 @@ function buildCategoryFilters() {
 
 function updateRatingDisplay() {
   const value = Number(document.querySelector("#ratingSlider").value);
+  document
+    .querySelector("#ratingSliderBox")
+    .style.setProperty("--pos", (value - 1) / 4);
   const ratingDisplay = document.querySelector("#ratingDisplay");
   ratingDisplay.innerHTML = "";
   ratingDisplay.appendChild(createStars(value));
@@ -520,8 +523,12 @@ function cartView() {
     row.appendChild(qtyBox);
     row.appendChild(subtotal);
     row.appendChild(removeAllButton);
+    cartList.appendChild(document.createElement("hr"));
     cartList.appendChild(row);
   });
+  if (grouped.size > 0) {
+    cartList.appendChild(document.createElement("hr"));
+  }
 }
 function openAbout() {
   document.querySelector("#aboutDialog").showModal();

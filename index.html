@@ -11,7 +11,7 @@
     <div id="navbar">
       <div id="logo">
         <img src="assets/logo.svg" alt="" />
-        <span>The Thing Store</span>
+        <span><h1>THE THING STORE</h1></span>
       </div>
       <div id="centreButtons">
         <button id="homeButton">
@@ -56,14 +56,25 @@
             <div id="categoryFilters"></div>
             <hr />
             <h3>RATING</h3>
-            <input
-              id="ratingSlider"
-              type="range"
-              min="1"
-              max="5"
-              step="1"
-              value="1"
-            />
+            <div id="ratingSliderBox">
+              <input
+                id="ratingSlider"
+                type="range"
+                min="1"
+                max="5"
+                step="1"
+                value="1"
+                aria-label="Minimum rating"
+              />
+              <div id="ratingTrack">
+                <span class="ratingTick" style="--pos: 0"></span>
+                <span class="ratingTick" style="--pos: 0.25"></span>
+                <span class="ratingTick" style="--pos: 0.5"></span>
+                <span class="ratingTick" style="--pos: 0.75"></span>
+                <span class="ratingTick" style="--pos: 1"></span>
+              </div>
+              <div id="ratingThumb"></div>
+            </div>
             <div id="ratingDisplay"></div>
             <hr />
             <h3>Price</h3>
@@ -191,7 +202,7 @@
       </div>
     </div>
     <dialog id="aboutDialog">
-      <h2>About Us</h2>
+      <h2>ABOUT US</h2>
       <p>
         This site is the second assignment for COMP 3512 (Web Development 2) at
         Mount Royal University, taken with professor Randy Connolly.
@@ -209,7 +220,7 @@
           ><img class="github" src="assets/github.svg"
         /></a>
       </p>
-      <button id="closeAbout">Close</button>
+      <button id="closeAbout"><h3>CLOSE</h3></button>
     </dialog>
     <footer>
       <h3>
