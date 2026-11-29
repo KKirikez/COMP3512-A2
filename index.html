@@ -47,11 +47,15 @@
       <div id="browseView" class="view hidden">
         <div id="browseLayout">
           <aside id="sidePanel">
-            <h3>Search</h3>
+            <h2>FILTER</h2>
+            <hr />
+            <h3>NAME</h3>
             <input id="sidebarSearch" type="text" placeholder="Search" />
-            <h3>Categories</h3>
+            <hr />
+            <h3>CATEGORY</h3>
             <div id="categoryFilters"></div>
-            <h3>Minimum Rating</h3>
+            <hr />
+            <h3>RATING</h3>
             <input
               id="ratingSlider"
               type="range"
@@ -61,6 +65,7 @@
               value="1"
             />
             <div id="ratingDisplay"></div>
+            <hr />
             <h3>Price</h3>
             <div id="priceFilters">
               <input id="minPrice" type="number" min="0" placeholder="Min $" />
@@ -74,22 +79,26 @@
                 <h2>Browse</h2>
                 <label id="sortLabel" for="sortSelect">Sort by</label>
                 <div id="sortSelectBox">
-                <select id="sortSelect">
-                  <option value="">Category</option>
-                  <option value="title-asc">Name (A-Z)</option>
-                  <option value="title-desc">Name (Z-A)</option>
-                  <option value="price-asc">Price (Low to High)</option>
-                  <option value="price-desc">Price (High to Low)</option>
-                  <option value="rating-asc">Rating (Low to High)</option>
-                  <option value="rating-desc">Rating (High to Low)</option>
-                  <option value="stock-asc">Stock (Low to High)</option>
-                  <option value="stock-desc">Stock (High to Low)</option>
-                  <option value="size-asc">Size (Small to Large)</option>
-                  <option value="size-desc">Size (Large to Small)</option>
-                </select>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.5" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg>
+                  <select id="sortSelect">
+                    <option value="">Category</option>
+                    <option value="title-asc">Name (A-Z)</option>
+                    <option value="title-desc">Name (Z-A)</option>
+                    <option value="price-asc">Price (Low to High)</option>
+                    <option value="price-desc">Price (High to Low)</option>
+                    <option value="rating-asc">Rating (Low to High)</option>
+                    <option value="rating-desc">Rating (High to Low)</option>
+                    <option value="stock-asc">Stock (Low to High)</option>
+                    <option value="stock-desc">Stock (High to Low)</option>
+                    <option value="size-asc">Size (Small to Large)</option>
+                    <option value="size-desc">Size (Large to Small)</option>
+                  </select>
+                  <img src="assets/down_arrow.svg" alt="" />
                 </div>
-                <button id="clearSort">Clear</button>
+              </div>
+              <hr />
+              <div id="activeFilters" class="hidden">
+                <div id="filterChips"></div>
+                <button id="clearAll">Clear all</button>
               </div>
               <div id="itemBoxes"></div>
             </div>

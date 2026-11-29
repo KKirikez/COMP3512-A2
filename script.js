@@ -145,6 +145,58 @@ function updateRatingDisplay() {
   }
 }
 
+function renderFilterChips() {
+  const filterChips = document.querySelector("#filterChips");
+  filterChips.innerHTML = "";
+
+  const addChip = (text, remove) => {
+    const chip = document.createElement("button");
+    chip.classList.add("filterChip");
+    chip.textContent = text;
+    chip.setAttribute("aria-label", `Remove filter ${text}`);
+    const cross = document.createElement("span");
+    cross.textContent = "×";
+    cross.setAttribute("aria-hidden", "true");
+    chip.appendChild(cross);
+    chip.addEventListener("click", () => {
+      remove();
+      browseView();
+    });
+    filterChips.appendChild(chip);
+  };
+
+  const searchInput = document.querySelector("#sidebarSearch");
+  if (searchInput.value.trim() !== "") {
+    addChip(`"${searchInput.value.trim()}"`, () => (searchInput.value = ""));
+  }
+
+  document.querySelectorAll("#categoryFilters input:checked").forEach((input) => {
+    addChip(formatCategory(input.value), () => (input.checked = false));
+  });
+
+  const ratingSlider = document.querySelector("#ratingSlider");
+  if (Number(ratingSlider.value) > 1) {
+    addChip(`${ratingSlider.value}+ stars`, () => {
+      ratingSlider.value = 1;
+      updateRatingDisplay();
+    });
+  }
+
+  const minPrice = document.querySelector("#minPrice");
+  if (minPrice.value !== "") {
+    addChip(`Over $${minPrice.value}`, () => (minPrice.value = ""));
+  }
+  const maxPrice = document.querySelector("#maxPrice");
+  if (maxPrice.value !== "") {
+    addChip(`Under $${maxPrice.value}`, () => (maxPrice.value = ""));
+  }
+
+  const sorted = document.querySelector("#sortSelect").value !== "";
+  document
+    .querySelector("#activeFilters")
+    .classList.toggle("hidden", filterChips.childElementCount === 0 && !sorted);
+}
+
 function browseView() {
   console.log("browse");
   renderView("browseView");
@@ -173,6 +225,8 @@ function browseView() {
   if (search !== "") {
     products = products.filter((p) => p.title.toLowerCase().includes(search));
   }
+
+  renderFilterChips();
 
   const itemBoxes = document.querySelector("#itemBoxes");
   itemBoxes.innerHTML = "";
@@ -494,7 +548,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelector("#minPrice").addEventListener("input", browseView);
   document.querySelector("#maxPrice").addEventListener("input", browseView);
   document.querySelector("#sortSelect").addEventListener("change", browseView);
-  document.querySelector("#clearSort").addEventListener("click", () => {
+  document.querySelector("#clearAll").addEventListener("click", () => {
     document.querySelector("#sortSelect").value = "";
     document
       .querySelectorAll("#categoryFilters input")

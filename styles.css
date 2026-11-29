@@ -11,6 +11,12 @@ body {
   background-color: #f2eee6;
 }
 
+hr {
+  border: none;
+  border-top: 2px solid #141414;
+  margin: 1rem 0;
+}
+
 #views {
   flex: 1;
   min-height: 0;
@@ -31,8 +37,7 @@ body {
 #sidePanel {
   box-sizing: border-box;
   height: 100%;
-  padding: 1rem;
-  border: 1px solid #999;
+  padding: 2rem;
   overflow-y: auto;
 }
 
@@ -130,15 +135,61 @@ body {
   cursor: pointer;
 }
 
-#sortSelectBox svg {
+#sortSelectBox img {
   position: absolute;
-  right: 12px;
+  right: 10px;
+  width: 20px;
+  height: 20px;
   pointer-events: none;
 }
 
-#clearSort {
-  height: 2rem;
-  margin-right: 1rem;
+#activeFilters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px 10px;
+}
+
+#filterChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filterChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 10px 0 12px;
+  background-color: #e34923;
+  color: white;
+  border: 2px solid #e34923;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filterChip:hover {
+  background-color: #141414;
+  border-color: #141414;
+}
+
+#clearAll {
+  background: none;
+  border: 0;
+  padding: 8px 6px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  color: #141414;
   cursor: pointer;
 }
 
