@@ -211,24 +211,6 @@ hr {
   margin: 0;
 }
 
-#noResultsClear {
-  height: 48px;
-  padding: 0 22px;
-  border: none;
-  background-color: #e34923;
-  color: white;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-#noResultsClear:hover {
-  background-color: #141414;
-}
-
 #activeFilters {
   display: flex;
   flex-wrap: wrap;
