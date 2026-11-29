@@ -746,6 +746,9 @@ document.addEventListener("DOMContentLoaded", () => {
     .querySelector("#reviewsTab")
     .addEventListener("click", () => showProductTab("reviews"));
   const singleProductView = document.querySelector("#singleProductView");
+  document
+    .querySelector("#closeSingleProduct")
+    .addEventListener("click", () => singleProductView.close());
   singleProductView.addEventListener("click", (e) => {
     if (e.target === singleProductView) {
       singleProductView.close();
