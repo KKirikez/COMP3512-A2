@@ -1,4 +1,11 @@
-import data from "./data/data-pretty.json" with { type: "json" };
+const PRODUCTS_URL = "https://dummyjson.com/products?limit=100";
+
+let data = { products: [] };
+
+async function loadProducts() {
+  const response = await fetch(PRODUCTS_URL);
+  data = await response.json();
+}
 
 let cart = [];
 
@@ -344,7 +351,7 @@ function createProductCard(product) {
   });
 
   productCard.addEventListener("click", () => {
-    showSingleProduct(product);
+    showSingleProduct(product.id);
   });
 
   img.classList.add("productImage");
@@ -413,7 +420,9 @@ function changeSingleProductQuantity(step) {
   input.value = Math.max(1, (Number(input.value) || 1) + step);
 }
 
-function showSingleProduct(product) {
+async function showSingleProduct(id) {
+  const response = await fetch(`https://dummyjson.com/products/${id}`);
+  const product = await response.json();
   currentProduct = product;
   currentImageIndex = 0;
 
@@ -676,7 +685,9 @@ function openAbout() {
   document.querySelector("#aboutDialog").showModal();
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+  await loadProducts();
+
   const homeButton = document.querySelector("#homeButton");
   const logoButton = document.querySelector("#logo");
   const browseButton = document.querySelector("#browseButton");
