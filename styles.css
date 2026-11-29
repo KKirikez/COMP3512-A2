@@ -655,6 +655,7 @@ hr {
   right: 1rem;
   margin: 0;
   width: 300px;
+  background-color: #f2ede5;
 }
 
 .popupItemBox p:first-of-type {

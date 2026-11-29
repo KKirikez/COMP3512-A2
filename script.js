@@ -173,9 +173,11 @@ function renderFilterChips() {
     addChip(`"${searchInput.value.trim()}"`, () => (searchInput.value = ""));
   }
 
-  document.querySelectorAll("#categoryFilters input:checked").forEach((input) => {
-    addChip(formatCategory(input.value), () => (input.checked = false));
-  });
+  document
+    .querySelectorAll("#categoryFilters input:checked")
+    .forEach((input) => {
+      addChip(formatCategory(input.value), () => (input.checked = false));
+    });
 
   const ratingSlider = document.querySelector("#ratingSlider");
   if (Number(ratingSlider.value) > 1) {
