@@ -300,7 +300,6 @@ const sortKeys = {
   title: (p) => p.title,
   price: (p) => p.price,
   rating: (p) => p.rating,
-  stock: (p) => p.stock,
   size: (p) => p.dimensions.width * p.dimensions.height * p.dimensions.depth,
 };
 
