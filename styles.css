@@ -462,6 +462,7 @@ hr {
   width: 22rem;
   max-width: 100%;
   position: relative;
+  cursor: pointer;
 }
 
 .featuredLabel {
@@ -1192,6 +1193,13 @@ hr {
   font-weight: 700;
   color: #141414;
   cursor: pointer;
+}
+
+.checkoutSelect select:disabled {
+  background-color: #e6e1d5;
+  border-color: #5c574e;
+  color: #5c574e;
+  cursor: not-allowed;
 }
 
 .checkoutSelect img {

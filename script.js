@@ -8,12 +8,20 @@ async function loadProducts() {
     allProducts = JSON.parse(stored);
     return;
   }
-  const response = await fetch(PRODUCTS_URL);
-  allProducts = (await response.json()).products;
-  localStorage.setItem("products", JSON.stringify(allProducts));
+  try {
+    const response = await fetch(PRODUCTS_URL);
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    allProducts = (await response.json()).products;
+    localStorage.setItem("products", JSON.stringify(allProducts));
+  } catch (error) {
+    console.error(error);
+    showToast("Couldn't load products. Please try again later.");
+  }
 }
 
-let cart = [];
+let cart = JSON.parse(localStorage.getItem("cart")) ?? [];
 
 function renderView(view) {
   const views = document.querySelectorAll(".view");
@@ -38,6 +46,7 @@ function updateCartCount() {
   const cartCount = document.querySelector("#cartCount");
   cartCount.textContent = cart.length;
   cartCount.classList.toggle("invisible", cart.length === 0);
+  localStorage.setItem("cart", JSON.stringify(cart));
 }
 
 function createStars(rating) {
@@ -66,7 +75,7 @@ function createStars(rating) {
 function pickRandomProducts(count) {
   const remaining = [...allProducts];
   const picked = [];
-  while (picked.length < count) {
+  while (picked.length < count && remaining.length > 0) {
     const index = Math.floor(Math.random() * remaining.length);
     picked.push(remaining.splice(index, 1)[0]);
   }
@@ -96,9 +105,13 @@ function createFeaturedCard(product) {
   const buyButtonText = document.createElement("h3");
   buyButtonText.textContent = "BUY IT NOW";
   buyButton.appendChild(buyButtonText);
-  buyButton.addEventListener("click", () => {
+  buyButton.addEventListener("click", (e) => {
+    e.stopPropagation();
     cart.push(product);
     cartView();
+  });
+  card.addEventListener("click", () => {
+    showSingleProduct(product.id);
   });
 
   card.appendChild(label);
@@ -349,6 +362,7 @@ function createProductCard(product) {
     e.stopPropagation();
     cart.push(product);
     updateCartCount();
+    showToast(`Added 1 item to your cart: ${product.title}`);
   });
 
   productCard.addEventListener("click", () => {
@@ -391,7 +405,7 @@ function addSingleProductToCart() {
     );
     return;
   }
-  if (quantity < 1) {
+  if (!Number.isInteger(quantity) || quantity < 1) {
     return;
   }
   for (let i = 0; i < quantity; i++) {
@@ -421,8 +435,18 @@ function changeSingleProductQuantity(step) {
 }
 
 async function showSingleProduct(id) {
-  const response = await fetch(`https://dummyjson.com/products/${id}`);
-  const product = await response.json();
+  let product;
+  try {
+    const response = await fetch(`https://dummyjson.com/products/${id}`);
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    product = await response.json();
+  } catch (error) {
+    console.error(error);
+    showToast("Couldn't load this product. Please try again later.");
+    return;
+  }
   currentProduct = product;
   currentImageIndex = 0;
 
@@ -576,6 +600,8 @@ function updateSummary() {
   document.querySelector("#summaryTax").textContent = `$${tax.toFixed(2)}`;
   document.querySelector("#summaryTotal").textContent = `$${total.toFixed(2)}`;
   document.querySelector("#checkoutButton").disabled = cart.length === 0;
+  document.querySelector("#shippingSelect").disabled = cart.length === 0;
+  document.querySelector("#countrySelect").disabled = cart.length === 0;
 }
 
 function checkout() {
@@ -693,6 +719,7 @@ function openAbout() {
 
 document.addEventListener("DOMContentLoaded", async () => {
   await loadProducts();
+  updateCartCount();
 
   const homeButton = document.querySelector("#homeButton");
   const logoButton = document.querySelector("#logo");
@@ -776,6 +803,11 @@ document.addEventListener("DOMContentLoaded", async () => {
   document
     .querySelector("#singleProductQuantityUp")
     .addEventListener("click", () => changeSingleProductQuantity(1));
+  // Digits only, plus a leading "-" so the negative-quantity joke still works
+  const quantityInput = document.querySelector("#singleProductQuantityInput");
+  quantityInput.addEventListener("input", () => {
+    quantityInput.value = quantityInput.value.replace(/(?!^)-|[^\d-]/g, "");
+  });
   document
     .querySelector("#singleProductAddButton")
     .addEventListener("click", addSingleProductToCart);
