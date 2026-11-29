@@ -444,34 +444,135 @@ hr {
   margin: 0;
 }
 
+#singleProductView {
+  box-sizing: border-box;
+  width: min(72rem, 92vw);
+  max-width: none;
+  padding: 32px;
+  border: 2px solid #141414;
+  background-color: #f2efe7;
+  color: #141414;
+}
+
 #singleProduct {
-  max-width: 50rem;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+#singleProductBreadcrumb {
+  font-size: 13px;
+}
+
+#singleProductInfo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 56px;
 }
 
 #singleProductImageBox {
   position: relative;
-  width: fit-content;
+  flex: 1 1 360px;
 }
 
 #singleProductImage {
+  box-sizing: border-box;
   display: block;
-  width: 30rem;
-  height: auto;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background-color: #e6e1d5;
+  border: 2px solid #141414;
 }
 
-#singleProductImageBack,
-#singleProductImageNext {
+#singleProductImageIndex {
   position: absolute;
-  bottom: 10px;
+  top: 16px;
+  left: 16px;
+  padding: 4px 10px;
+  background-color: #f2efe7;
+  border: 2px solid #141414;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#singleProductImageControls {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+}
+
+#singleProductImageControls button {
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 2px solid #141414;
+  background-color: #f2efe7;
   cursor: pointer;
 }
 
-#singleProductImageBack {
-  left: 10px;
+#singleProductImageControls button + button {
+  border-left: 0;
 }
 
-#singleProductImageNext {
-  right: 10px;
+#singleProductImageControls button img {
+  width: 20px;
+  height: 20px;
+}
+
+#singleProductImageBack img {
+  transform: translateX(5px);
+}
+
+#singleProductImageControls button:hover {
+  background-color: #141414;
+}
+
+#singleProductImageControls button:hover img {
+  filter: invert(1);
+}
+
+#singleProductText {
+  flex: 1 1 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+#singleProductText > * {
+  margin: 0;
+}
+
+#singleProductSku {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#singleProductCategories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#singleProductCategories p {
+  margin: 0;
+}
+
+#singleProductPurchaseBox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+#singleProductPurchaseBox p {
+  margin: 0 0 8px;
 }
 
 .icon {

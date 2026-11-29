@@ -356,6 +356,8 @@ function showProductImage(step) {
   const image = document.querySelector("#singleProductImage");
   image.src = images[currentImageIndex];
   image.alt = currentProduct.title;
+  document.querySelector("#singleProductImageIndex").textContent =
+    `${currentImageIndex + 1} / ${images.length}`;
 }
 
 function addSingleProductToCart() {
@@ -381,10 +383,10 @@ function showSingleProduct(product) {
   showProductImage(0);
   const singleImage = product.images.length <= 1;
   document
-    .querySelector("#singleProductImageNext")
+    .querySelector("#singleProductImageControls")
     .classList.toggle("hidden", singleImage);
   document
-    .querySelector("#singleProductImageBack")
+    .querySelector("#singleProductImageIndex")
     .classList.toggle("hidden", singleImage);
 
   document.querySelector("#singleProductTitle").textContent = product.title;
