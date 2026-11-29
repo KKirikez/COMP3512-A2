@@ -19,7 +19,7 @@ select {
 
 hr {
   border: none;
-  border-top: 2px solid #141414;
+  border-top: 2px solid #000000;
   margin: 1rem 0;
 }
 
@@ -55,7 +55,7 @@ hr {
   align-items: center;
   border: 0;
   background: none;
-  color: #141414;
+  color: #000000;
   font: inherit;
   font-size: 1.17em;
   font-weight: 800;
@@ -116,7 +116,7 @@ hr {
   left: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--pos));
   width: 2px;
   height: 14px;
-  background-color: #141414;
+  background-color: #000000;
   transform: translate(-50%, -50%);
 }
 
@@ -205,7 +205,7 @@ hr {
 
 #sortSelect {
   appearance: none;
-  border: 2px solid #141414;
+  border: 2px solid #000000;
   border-radius: 0;
   background-color: #f2efe7;
   font: inherit;
@@ -213,7 +213,7 @@ hr {
   font-size: 14px;
   height: 44px;
   padding: 0 40px 0 14px;
-  color: #141414;
+  color: #000000;
   cursor: pointer;
 }
 
@@ -236,7 +236,7 @@ hr {
 #noResults,
 #emptyCart {
   padding: 48px 32px;
-  border: 2px solid #141414;
+  border: 2px solid #000000;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -286,8 +286,8 @@ hr {
 }
 
 .filterChip:hover {
-  background-color: #141414;
-  border-color: #141414;
+  background-color: #000000;
+  border-color: #000000;
 }
 
 #clearAll {
@@ -302,7 +302,7 @@ hr {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 5px;
-  color: #141414;
+  color: #000000;
   cursor: pointer;
 }
 
@@ -522,10 +522,10 @@ hr {
   margin: 0 auto;
   padding: 32px;
   border: none;
-  border-left: 2px solid #141414;
-  border-right: 2px solid #141414;
+  border-left: 2px solid #000000;
+  border-right: 2px solid #000000;
   background-color: #f2efe7;
-  color: #141414;
+  color: #000000;
 }
 
 #toast {
@@ -535,7 +535,7 @@ hr {
   z-index: 5;
   max-width: calc(100% - 48px);
   padding: 16px 20px;
-  background-color: #141414;
+  background-color: #000000;
   color: #f2efe7;
   font-weight: 600;
   opacity: 0;
@@ -559,9 +559,9 @@ hr {
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 2px solid #141414;
+  border: 2px solid #000000;
   background-color: #f2efe7;
-  color: #141414;
+  color: #000000;
   font: inherit;
   font-size: 24px;
   line-height: 1;
@@ -569,7 +569,7 @@ hr {
 }
 
 #closeSingleProduct:hover {
-  background-color: #141414;
+  background-color: #000000;
   color: #f2efe7;
 }
 
@@ -604,7 +604,7 @@ hr {
   aspect-ratio: 1 / 1;
   object-fit: contain;
   background-color: #e6e1d5;
-  border: 2px solid #141414;
+  border: 2px solid #000000;
 }
 
 #singleProductImageIndex {
@@ -613,7 +613,7 @@ hr {
   left: 16px;
   padding: 4px 10px;
   background-color: #f2efe7;
-  border: 2px solid #141414;
+  border: 2px solid #000000;
   font-size: 12px;
   font-weight: 600;
 }
@@ -632,7 +632,7 @@ hr {
   padding: 0;
   display: grid;
   place-items: center;
-  border: 2px solid #141414;
+  border: 2px solid #000000;
   background-color: #f2efe7;
   cursor: pointer;
 }
@@ -651,7 +651,7 @@ hr {
 }
 
 #singleProductImageControls button:hover {
-  background-color: #141414;
+  background-color: #000000;
 }
 
 #singleProductImageControls button:hover img {
@@ -684,7 +684,7 @@ hr {
 #singleProductCategories p {
   margin: 0;
   padding: 2px 10px;
-  border: 2px solid #141414;
+  border: 2px solid #000000;
   font-size: 12px;
   font-weight: 500;
 }
@@ -711,11 +711,11 @@ hr {
   flex: 1;
   height: 52px;
   padding: 0 24px;
-  border: 2px solid #141414;
+  border: 2px solid #000000;
   border-bottom: 0;
   border-radius: 0;
   background-color: #f2efe7;
-  color: #141414;
+  color: #000000;
   font: inherit;
   font-size: 14px;
   font-weight: 800;
@@ -733,7 +733,7 @@ hr {
 }
 
 .productTab.activeTab {
-  background-color: #141414;
+  background-color: #000000;
   color: #f2efe7;
 }
 
@@ -741,7 +741,7 @@ hr {
   box-sizing: border-box;
   height: 14rem;
   padding: 24px 32px;
-  border: 2px solid #141414;
+  border: 2px solid #000000;
   overflow-y: auto;
 }
 
@@ -767,7 +767,7 @@ hr {
   justify-content: space-between;
   gap: 16px;
   padding: 14px 0;
-  border-bottom: 2px solid #141414;
+  border-bottom: 2px solid #000000;
 }
 
 .specRow dt {
@@ -794,7 +794,7 @@ hr {
   grid-template-columns: 200px minmax(0, 1fr);
   gap: 8px 32px;
   padding: 20px 0;
-  border-bottom: 2px solid #141414;
+  border-bottom: 2px solid #000000;
 }
 
 .review:first-child {
@@ -863,7 +863,7 @@ hr {
   border-right: 0;
   border-radius: 0;
   background-color: #f2efe7;
-  color: #141414;
+  color: #000000;
   font: inherit;
   font-size: 16px;
   font-weight: 600;
@@ -972,7 +972,7 @@ hr {
 }
 
 .addButton:hover {
-  background-color: #141414;
+  background-color: #000000;
 }
 
 #singleProductAddButton {
@@ -991,7 +991,7 @@ hr {
 }
 
 #singleProductAddButton:hover {
-  background-color: #141414;
+  background-color: #000000;
 }
 
 #singleProductAddButton:disabled {
@@ -1015,7 +1015,7 @@ hr {
   height: 96px;
   object-fit: contain;
   background-color: #e6e1d5;
-  border: 2px solid #141414;
+  border: 2px solid #000000;
 }
 
 .cartRow {
@@ -1077,7 +1077,7 @@ hr {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
-  color: #141414;
+  color: #000000;
   cursor: pointer;
 }
 
@@ -1118,7 +1118,7 @@ hr {
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #141414;
+  color: #000000;
 }
 
 #shoppingCartView > .cartHeader,
@@ -1150,7 +1150,7 @@ hr {
 
 .checkoutBox {
   box-sizing: border-box;
-  border: 2px solid #141414;
+  border: 2px solid #000000;
   padding: 28px;
   display: flex;
   flex-direction: column;
@@ -1209,13 +1209,13 @@ hr {
   width: 100%;
   height: 48px;
   padding: 0 40px 0 14px;
-  border: 2px solid #141414;
+  border: 2px solid #000000;
   border-radius: 0;
   background-color: #f2efe7;
   font: inherit;
   font-size: 15px;
   font-weight: 700;
-  color: #141414;
+  color: #000000;
   cursor: pointer;
 }
 
@@ -1248,7 +1248,7 @@ hr {
 }
 
 #summaryTable th {
-  border-top: 2px solid #141414;
+  border-top: 2px solid #000000;
   padding-top: 16px;
   text-align: left;
   font-size: 20px;
@@ -1275,8 +1275,8 @@ hr {
 }
 
 #checkoutButton:hover {
-  background-color: #141414;
-  border-color: #141414;
+  background-color: #000000;
+  border-color: #000000;
 }
 
 #checkoutButton:disabled {
@@ -1347,9 +1347,9 @@ hr {
   box-sizing: border-box;
   width: 44px;
   height: 44px;
-  border: 2px solid #141414;
+  border: 2px solid #000000;
   background-color: #f2efe7;
-  color: #141414;
+  color: #000000;
   font: inherit;
   font-size: 18px;
   font-weight: 700;
@@ -1357,7 +1357,7 @@ hr {
 }
 
 .qtyButton:hover {
-  background-color: #141414;
+  background-color: #000000;
   color: #f2efe7;
 }
 
@@ -1365,8 +1365,8 @@ hr {
   box-sizing: border-box;
   width: 48px;
   height: 44px;
-  border-top: 2px solid #141414;
-  border-bottom: 2px solid #141414;
+  border-top: 2px solid #000000;
+  border-bottom: 2px solid #000000;
   display: grid;
   place-items: center;
   font-weight: 600;
