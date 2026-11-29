@@ -285,10 +285,18 @@ hr {
   background-color: #f2eee6;
   height: var(--navbar-height);
   flex-shrink: 0;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   border-bottom: black 2px solid;
+}
+
+#navbar #logo {
+  justify-self: start;
+}
+
+#navbar #cartButton {
+  justify-self: end;
 }
 
 #centreButtons {
