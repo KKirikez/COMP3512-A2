@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -140,9 +141,9 @@
                 <label id="sortLabel" for="sortSelect">Sort by</label>
                 <div id="sortSelectBox">
                   <select id="sortSelect">
-                    <option value="">Category</option>
                     <option value="title-asc">Name (A-Z)</option>
                     <option value="title-desc">Name (Z-A)</option>
+                    <option value="">Category</option>
                     <option value="price-asc">Price (Low to High)</option>
                     <option value="price-desc">Price (High to Low)</option>
                     <option value="rating-asc">Rating (Low to High)</option>
@@ -272,6 +273,10 @@
                   <dt>Rating</dt>
                   <dd id="specRating">Rating</dd>
                 </div>
+                <div class="specRow fullWidth">
+                  <dt>Availability</dt>
+                  <dd id="specStock">In stock</dd>
+                </div>
               </dl>
             </div>
             <div
@@ -370,7 +375,7 @@
       </p>
       <p>This assignment was created by Konstantin Kirikeza.</p>
       <p>
-        A link the the source code can be found here:
+        A link to the source code can be found here:
         <a href="https://github.com/KKirikez/COMP3512-A2" target="_blank"
           ><img class="github" src="assets/github.svg"
         /></a>

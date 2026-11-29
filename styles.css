@@ -753,6 +753,16 @@ hr {
   margin: 0;
 }
 
+.specRow.fullWidth {
+  grid-column: 1 / -1;
+  justify-content: center;
+}
+
+.specRow.fullWidth dt,
+.specRow.fullWidth dd {
+  font-size: 18px;
+}
+
 .specRow {
   display: flex;
   justify-content: space-between;
@@ -983,6 +993,21 @@ hr {
 
 #singleProductAddButton:hover {
   background-color: #141414;
+}
+
+#singleProductAddButton:disabled {
+  background-color: #e6e1d5;
+  color: #5c574e;
+  cursor: not-allowed;
+}
+
+#specStock {
+  color: #5c574e;
+}
+
+#specStock.outOfStock {
+  color: #e34923;
+  font-weight: 700;
 }
 
 .thumbnail {

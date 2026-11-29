@@ -1,7 +1,12 @@
 const PRODUCTS_URL = "https://dummyjson.com/products?limit=100";
+const DEFAULT_SORT = "title-asc";
 
 let allProducts = [];
 
+// Initizlizes toast timer variable
+let toastTimer = null;
+
+// Load products from localStorage if available, otherwise fetch from API and store in localStorage
 async function loadProducts() {
   const stored = localStorage.getItem("products");
   if (stored) {
@@ -21,8 +26,10 @@ async function loadProducts() {
   }
 }
 
+// Load cart from localStorage, or initialize as empty array if not present
 let cart = JSON.parse(localStorage.getItem("cart")) ?? [];
 
+// Univeral code to render a view and change nav buttons
 function renderView(view) {
   const views = document.querySelectorAll(".view");
   views.forEach((v) => {
@@ -42,6 +49,7 @@ function renderView(view) {
   });
 }
 
+// Run when adding to cart. Updates count in header and saves contents to local storage
 function updateCartCount() {
   const cartCount = document.querySelector("#cartCount");
   cartCount.textContent = cart.length;
@@ -49,6 +57,7 @@ function updateCartCount() {
   localStorage.setItem("cart", JSON.stringify(cart));
 }
 
+// Takes rating and turns into stars
 function createStars(rating) {
   const stars = document.createElement("div");
   stars.classList.add("stars");
@@ -72,6 +81,7 @@ function createStars(rating) {
   return stars;
 }
 
+// Random product function for home page
 function pickRandomProducts(count) {
   const remaining = [...allProducts];
   const picked = [];
@@ -82,6 +92,7 @@ function pickRandomProducts(count) {
   return picked;
 }
 
+// Draws the featured product card for home page
 function createFeaturedCard(product) {
   const card = document.createElement("div");
   const label = document.createElement("span");
@@ -123,6 +134,7 @@ function createFeaturedCard(product) {
   return card;
 }
 
+// Renders home view
 function homeView() {
   renderView("homeView");
   const featuredSection = document.querySelector("#featured");
@@ -131,14 +143,18 @@ function homeView() {
     featuredSection.appendChild(createFeaturedCard(product));
   });
 }
+
+// gets categories from all products without dupliucates 
 function getCategories() {
   return [...new Set(allProducts.map((p) => p.category))];
 }
 
+// Formats category names for display
 function formatCategory(category) {
   return category.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
+// Draws category filters in the sidebar
 function buildCategoryFilters() {
   const categoryFilters = document.querySelector("#categoryFilters");
   getCategories().forEach((category) => {
@@ -155,6 +171,7 @@ function buildCategoryFilters() {
   });
 }
 
+// Code for rating display in sidebar
 function updateRatingDisplay() {
   const value = Number(document.querySelector("#ratingSlider").value);
   document
@@ -170,6 +187,7 @@ function updateRatingDisplay() {
   }
 }
 
+// Renders the filter chips at the top of the browse view
 function renderFilterChips() {
   const filterChips = document.querySelector("#filterChips");
   filterChips.innerHTML = "";
@@ -219,14 +237,15 @@ function renderFilterChips() {
     addChip(`Under $${maxPrice.value}`, () => (maxPrice.value = ""));
   }
 
-  const sorted = document.querySelector("#sortSelect").value !== "";
+  const sorted = document.querySelector("#sortSelect").value !== DEFAULT_SORT;
   document
     .querySelector("#activeFilters")
     .classList.toggle("hidden", filterChips.childElementCount === 0 && !sorted);
 }
 
+// Clears all filters in browse view
 function clearAllFilters() {
-  document.querySelector("#sortSelect").value = "";
+  document.querySelector("#sortSelect").value = DEFAULT_SORT;
   document
     .querySelectorAll("#categoryFilters input")
     .forEach((input) => (input.checked = false));
@@ -238,6 +257,7 @@ function clearAllFilters() {
   browseView();
 }
 
+// Renders browse view
 function browseView() {
   renderView("browseView");
 
@@ -309,6 +329,7 @@ function browseView() {
   });
 }
 
+// Defines keys to sort products
 const sortKeys = {
   title: (p) => p.title,
   price: (p) => p.price,
@@ -316,6 +337,7 @@ const sortKeys = {
   size: (p) => p.dimensions.width * p.dimensions.height * p.dimensions.depth,
 };
 
+// Sorts products based on the selected sort value
 function sortProducts(products, sortValue) {
   const [key, direction] = sortValue.split("-");
   const getValue = sortKeys[key];
@@ -327,6 +349,7 @@ function sortProducts(products, sortValue) {
   });
 }
 
+// Draws a product card for browse view
 function createProductCard(product) {
   const productCard = document.createElement("div");
   const img = document.createElement("img");
@@ -382,9 +405,12 @@ function createProductCard(product) {
   productCard.appendChild(productCardBody);
   return productCard;
 }
+// Initialized current product
 let currentProduct = null;
+// Initialized current image index for single product view
 let currentImageIndex = 0;
 
+// Shows the product image in single product view, with navigation
 function showProductImage(step) {
   const images = currentProduct.images;
   currentImageIndex =
@@ -396,6 +422,7 @@ function showProductImage(step) {
     `${currentImageIndex + 1} / ${images.length}`;
 }
 
+// Adds the selected quantity of the current product to the cart
 function addSingleProductToCart() {
   const input = document.querySelector("#singleProductQuantityInput");
   const quantity = Number(input.value);
@@ -419,8 +446,7 @@ function addSingleProductToCart() {
   );
 }
 
-let toastTimer = null;
-
+// Shows toast
 function showToast(message) {
   const toast = document.querySelector("#toast");
   toast.textContent = message;
@@ -429,11 +455,13 @@ function showToast(message) {
   toastTimer = setTimeout(() => toast.classList.remove("showToast"), 3000);
 }
 
+// Adds or removes product in single product view
 function changeSingleProductQuantity(step) {
   const input = document.querySelector("#singleProductQuantityInput");
   input.value = Math.max(1, (Number(input.value) || 1) + step);
 }
 
+// Fetches single product details and shows it in a modal
 async function showSingleProduct(id) {
   let product;
   try {
@@ -488,6 +516,8 @@ async function showSingleProduct(id) {
   document.querySelector("#singleProductDescription").textContent =
     product.description;
   document.querySelector("#singleProductQuantityInput").value = 1;
+  document.querySelector("#singleProductAddButton").disabled =
+    product.stock <= 0;
   fillSpecs(product);
   fillReviews(product);
   showProductTab("specs");
@@ -495,6 +525,7 @@ async function showSingleProduct(id) {
   document.querySelector("#singleProductView").showModal();
 }
 
+// Fills in information specs in single product view
 function fillSpecs(product) {
   const { width, height, depth } = product.dimensions;
   document.querySelector("#specWeight").textContent = `${product.weight} kg`;
@@ -506,8 +537,13 @@ function fillSpecs(product) {
     product.shippingInformation;
   document.querySelector("#specReturns").textContent = product.returnPolicy;
   document.querySelector("#specRating").textContent = `${product.rating} / 5`;
+  const specStock = document.querySelector("#specStock");
+  const inStock = product.stock > 0;
+  specStock.textContent = inStock ? "In stock" : "Out of stock";
+  specStock.classList.toggle("outOfStock", !inStock);
 }
 
+// Fills in reviews in single product view
 function fillReviews(product) {
   document.querySelector("#reviewsTab").textContent =
     `Reviews (${product.reviews.length})`;
@@ -547,6 +583,8 @@ function fillReviews(product) {
   });
 }
 
+// Function for rendering bottom hald of single product view
+// Has a toggle for reviews and specs
 function showProductTab(tab) {
   const showSpecs = tab === "specs";
   const specsTab = document.querySelector("#specsTab");
@@ -564,6 +602,8 @@ function showProductTab(tab) {
     .querySelector("#singleProductReviews")
     .classList.toggle("hidden", showSpecs);
 }
+
+// Groups the cart items by product ID and counts their amounts
 function groupCart() {
   const grouped = new Map();
   cart.forEach((item) => {
@@ -575,12 +615,15 @@ function groupCart() {
   });
   return grouped;
 }
+
+// Sets shipping rates based on assignment spec
 const shippingRates = {
   standard: { canada: 10, american: 15, international: 20 },
   express: { canada: 25, american: 25, international: 30 },
   priority: { canada: 35, american: 50, international: 50 },
 };
 
+// Calculates and updates the order summary in the shopping cart view
 function updateSummary() {
   const shippingType = document.querySelector("#shippingSelect").value;
   const country = document.querySelector("#countrySelect").value;
@@ -604,6 +647,7 @@ function updateSummary() {
   document.querySelector("#countrySelect").disabled = cart.length === 0;
 }
 
+// Checkout logic in cart view
 function checkout() {
   cart = [];
   updateCartCount();
@@ -611,6 +655,7 @@ function checkout() {
   showToast("Your order was placed successfully!");
 }
 
+// Renders the cart view
 function cartView() {
   renderView("shoppingCartView");
   updateCartCount();
@@ -713,10 +758,13 @@ function cartView() {
     cartList.appendChild(document.createElement("hr"));
   }
 }
+
+// Function to open about page from nbavbar
 function openAbout() {
   document.querySelector("#aboutDialog").showModal();
 }
 
+// Event listener for DOMContentLoaded to initialize the application
 document.addEventListener("DOMContentLoaded", async () => {
   await loadProducts();
   updateCartCount();
