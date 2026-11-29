@@ -149,34 +149,46 @@
         </div>
       </dialog>
       <div id="shoppingCartView" class="view hidden">
+        <div id="cartTitle">
+          <h1>Cart</h1>
+          <span id="cartItemCount">0 items</span>
+        </div>
         <div class="cartRow cartHeader">
-          <span>Items</span>
+          <span>Item</span>
           <span></span>
-          <span>Price</span>
+          <span class="alignRight">Price</span>
           <span>Quantity</span>
-          <span>Subtotal</span>
-          <span></span>
+          <span class="alignRight">Subtotal</span>
         </div>
         <div id="cartList"></div>
         <div id="checkoutCalculations">
-          <div id="shippingSummary">
-            <div id="checkoutShipping">
-              <h5>Shipping</h5>
-              <div id="shippingSelection">
-                <select name="shipping" id="shippingSelect">
-                  <option value="standard">Standard</option>
-                  <option value="express">Express</option>
-                  <option value="priority">Priority</option>
-                </select>
-                <select name="country" id="countrySelect">
-                  <option value="canada">Canada</option>
-                  <option value="american">United States</option>
-                  <option value="international">International</option>
-                </select>
+            <section id="checkoutShipping" class="checkoutBox">
+              <h2>Shipping</h2>
+              <div class="checkoutField">
+                <label for="shippingSelect">Method</label>
+                <div class="checkoutSelect">
+                  <select name="shipping" id="shippingSelect">
+                    <option value="standard">Standard</option>
+                    <option value="express">Express</option>
+                    <option value="priority">Priority</option>
+                  </select>
+                  <img src="assets/down_arrow.svg" alt="" />
+                </div>
               </div>
-            </div>
-            <div id="checkoutSummary">
-              <h5>Summary</h5>
+              <div class="checkoutField">
+                <label for="countrySelect">Destination</label>
+                <div class="checkoutSelect">
+                  <select name="country" id="countrySelect">
+                    <option value="canada">Canada</option>
+                    <option value="american">United States</option>
+                    <option value="international">International</option>
+                  </select>
+                  <img src="assets/down_arrow.svg" alt="" />
+                </div>
+              </div>
+            </section>
+            <section id="checkoutSummary" class="checkoutBox">
+              <h2>Summary</h2>
               <table id="summaryTable">
                 <tr>
                   <td>Merchandise</td>
@@ -195,9 +207,8 @@
                   <th id="summaryTotal">$0.00</th>
                 </tr>
               </table>
-            </div>
-          </div>
-          <button id="checkoutButton">Checkout</button>
+              <button id="checkoutButton">Checkout</button>
+            </section>
         </div>
       </div>
     </div>

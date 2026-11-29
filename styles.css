@@ -1,6 +1,8 @@
 body {
   --navbar-height: 5rem;
   --footer-height: 3rem;
+  --store-title-size: 3.5rem;
+  --heading-size: calc(var(--store-title-size) * 2 / 3);
   font-family:
     ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", "Courier New",
     monospace;
@@ -145,7 +147,7 @@ hr {
 
 #browseHeader h2 {
   margin-right: auto;
-  font-size: clamp(40px, 5vw, 64px);
+  font-size: var(--heading-size);
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: -0.03em;
@@ -372,7 +374,7 @@ hr {
 }
 
 #titleBox h2 {
-  font-size: 3.5rem;
+  font-size: var(--store-title-size);
   margin: 0;
 }
 
@@ -556,26 +558,115 @@ hr {
 }
 
 .thumbnail {
-  width: 150px;
-  height: auto;
+  box-sizing: border-box;
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  background-color: #e6e1d5;
+  border: 2px solid #141414;
 }
 
 .cartRow {
   display: grid;
-  grid-template-columns: 170px 1fr 100px 120px 100px 110px;
+  grid-template-columns: 96px minmax(0, 1fr) 120px 160px 120px;
   align-items: center;
-  gap: 10px;
-  padding: 10px 0;
+  gap: 24px;
+  padding: 20px 0;
 }
 
 .cartHeader {
-  font-weight: bold;
+  padding: 0 0 12px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5c574e;
+}
+
+.alignRight {
+  text-align: right;
+}
+
+#cartList hr {
+  margin: 0;
+}
+
+.cartInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.cartInfo h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.cartBrand {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5c574e;
+}
+
+.cartRemove {
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  color: #141414;
+  cursor: pointer;
+}
+
+.cartRemove:hover {
+  color: #e34923;
+}
+
+.cartPrice {
+  font-weight: 600;
 }
 
 #shoppingCartView {
   height: 100%;
   display: flex;
   flex-direction: column;
+}
+
+#cartTitle {
+  flex-shrink: 0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 48px 5% 32px;
+}
+
+#cartTitle h1 {
+  margin: 0;
+  font-size: var(--heading-size);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+#cartItemCount {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #141414;
 }
 
 #shoppingCartView > .cartHeader,
@@ -587,6 +678,7 @@ hr {
 
 #shoppingCartView > .cartHeader {
   overflow-y: hidden;
+  flex-shrink: 0;
 }
 
 #cartList {
@@ -596,35 +688,134 @@ hr {
 }
 
 #checkoutCalculations {
-  padding-left: 5%;
-  padding-right: 5%;
+  padding: 24px 5%;
   flex-shrink: 0;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 32px;
 }
 
-#shippingSummary {
-  display: flex;
-}
-
-#shippingSelection {
+.checkoutBox {
+  box-sizing: border-box;
+  border: 2px solid #141414;
+  padding: 28px;
   display: flex;
   flex-direction: column;
+  gap: 18px;
+}
+
+.checkoutBox h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
 }
 
 #checkoutShipping {
-  padding: 1rem;
+  flex: 1 1 360px;
 }
 
 #checkoutSummary {
-  padding: 1rem;
+  flex: 1 1 400px;
+  max-width: 520px;
+  margin-left: auto;
+}
+
+.checkoutField {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.checkoutField label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5c574e;
+}
+
+.checkoutSelect {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.checkoutSelect select {
+  appearance: none;
+  width: 100%;
+  height: 48px;
+  padding: 0 40px 0 14px;
+  border: 2px solid #141414;
+  border-radius: 0;
+  background-color: #f2efe7;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: #141414;
+  cursor: pointer;
+}
+
+.checkoutSelect img {
+  position: absolute;
+  right: 12px;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}
+
+#summaryTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#summaryTable td {
+  padding: 8px 0;
+}
+
+#summaryTable td:last-child {
+  text-align: right;
+}
+
+#summaryTable th {
+  border-top: 2px solid #141414;
+  padding-top: 16px;
+  text-align: left;
+  font-size: 20px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+#summaryTable #summaryTotal {
+  text-align: right;
+  font-size: 32px;
 }
 
 #checkoutButton {
-  min-width: 8rem;
-  min-height: 2.5rem;
+  height: 56px;
+  border: 2px solid #e34923;
+  background-color: #e34923;
+  color: white;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+#checkoutButton:hover {
+  background-color: #141414;
+  border-color: #141414;
+}
+
+#checkoutButton:disabled {
+  background-color: #e6e1d5;
+  border-color: #5c574e;
+  color: #5c574e;
+  cursor: not-allowed;
 }
 
 #aboutDialog {
@@ -681,18 +872,35 @@ hr {
 
 .qtyBox {
   display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.removeAllButton {
-  height: 28px;
-  cursor: pointer;
 }
 
 .qtyButton {
-  width: 28px;
-  height: 28px;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  border: 2px solid #141414;
+  background-color: #f2efe7;
+  color: #141414;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.qtyButton:hover {
+  background-color: #141414;
+  color: #f2efe7;
+}
+
+.qtyValue {
+  box-sizing: border-box;
+  width: 48px;
+  height: 44px;
+  border-top: 2px solid #141414;
+  border-bottom: 2px solid #141414;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
 }
 
 footer {

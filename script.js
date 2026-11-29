@@ -466,6 +466,9 @@ function cartView() {
   const cartList = document.querySelector("#cartList");
   cartList.innerHTML = "";
 
+  document.querySelector("#cartItemCount").textContent =
+    cart.length === 1 ? "1 item" : `${cart.length} items`;
+
   updateSummary();
 
   const grouped = groupCart();
@@ -474,7 +477,9 @@ function cartView() {
     const row = document.createElement("div");
     const removeButton = document.createElement("button");
     const thumbnail = document.createElement("img");
-    const title = document.createElement("span");
+    const info = document.createElement("div");
+    const brand = document.createElement("span");
+    const title = document.createElement("h3");
     const price = document.createElement("span");
     const qtyBox = document.createElement("div");
     const qty = document.createElement("span");
@@ -482,20 +487,27 @@ function cartView() {
     const subtotal = document.createElement("span");
     const removeAllButton = document.createElement("button");
 
-    removeAllButton.textContent = "Remove all";
-    removeAllButton.classList.add("removeAllButton");
+    removeAllButton.textContent = "Remove";
+    removeAllButton.classList.add("cartRemove");
     removeAllButton.addEventListener("click", () => {
       cart = cart.filter((item) => item.id !== product.id);
       cartView();
     });
 
     row.classList.add("cartRow");
+    info.classList.add("cartInfo");
+    brand.classList.add("cartBrand");
+    price.classList.add("cartPrice", "alignRight");
+    subtotal.classList.add("cartPrice", "alignRight");
     qtyBox.classList.add("qtyBox");
+    qty.classList.add("qtyValue");
     removeButton.classList.add("qtyButton");
     addButton.classList.add("qtyButton");
     thumbnail.classList.add("thumbnail");
 
-    removeButton.textContent = "-";
+    removeButton.textContent = "−";
+    removeButton.setAttribute("aria-label", `Decrease quantity of ${product.title}`);
+    addButton.setAttribute("aria-label", `Increase quantity of ${product.title}`);
     removeButton.addEventListener("click", () => {
       const index = cart.findLastIndex((item) => item.id === product.id);
       if (index !== -1) {
@@ -511,6 +523,7 @@ function cartView() {
     thumbnail.src = product.images[0];
     thumbnail.alt = product.title;
     title.textContent = product.title;
+    brand.textContent = product.brand ?? "";
     price.textContent = `$${product.price.toFixed(2)}`;
     qty.textContent = quantity;
     subtotal.textContent = `$${(product.price * quantity).toFixed(2)}`;
@@ -519,12 +532,17 @@ function cartView() {
     qtyBox.appendChild(qty);
     qtyBox.appendChild(addButton);
 
+    if (product.brand) {
+      info.appendChild(brand);
+    }
+    info.appendChild(title);
+    info.appendChild(removeAllButton);
+
     row.appendChild(thumbnail);
-    row.appendChild(title);
+    row.appendChild(info);
     row.appendChild(price);
     row.appendChild(qtyBox);
     row.appendChild(subtotal);
-    row.appendChild(removeAllButton);
     cartList.appendChild(document.createElement("hr"));
     cartList.appendChild(row);
   });
