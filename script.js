@@ -199,6 +199,19 @@ function renderFilterChips() {
     .classList.toggle("hidden", filterChips.childElementCount === 0 && !sorted);
 }
 
+function clearAllFilters() {
+  document.querySelector("#sortSelect").value = "";
+  document
+    .querySelectorAll("#categoryFilters input")
+    .forEach((input) => (input.checked = false));
+  document.querySelector("#ratingSlider").value = 1;
+  document.querySelector("#minPrice").value = "";
+  document.querySelector("#maxPrice").value = "";
+  document.querySelector("#sidebarSearch").value = "";
+  updateRatingDisplay();
+  browseView();
+}
+
 function browseView() {
   console.log("browse");
   renderView("browseView");
@@ -229,6 +242,9 @@ function browseView() {
   }
 
   renderFilterChips();
+  document
+    .querySelector("#noResults")
+    .classList.toggle("hidden", products.length > 0);
 
   const itemBoxes = document.querySelector("#itemBoxes");
   itemBoxes.innerHTML = "";
@@ -358,8 +374,15 @@ function showProductImage(step) {
 }
 
 function addSingleProductToCart() {
-  const input = document.querySelector("#singleProductPurchaseBox input");
-  const quantity = input.value.trim() === "" ? 1 : Number(input.value);
+  const input = document.querySelector("#singleProductQuantityInput");
+  const quantity = Number(input.value);
+  if (quantity < 0) {
+    console.log(input);
+    alert(
+      `We are going to come to your house and steal ${Math.abs(quantity)} ${currentProduct.title}'s now`,
+    );
+    return;
+  }
   if (quantity < 1) {
     return;
   }
@@ -367,7 +390,12 @@ function addSingleProductToCart() {
     cart.push(currentProduct);
   }
   updateCartCount();
-  input.value = "";
+  input.value = 1;
+}
+
+function changeSingleProductQuantity(step) {
+  const input = document.querySelector("#singleProductQuantityInput");
+  input.value = Math.max(1, (Number(input.value) || 1) + step);
 }
 
 function showSingleProduct(product) {
@@ -410,7 +438,7 @@ function showSingleProduct(product) {
 
   document.querySelector("#singleProductDescription").textContent =
     product.description;
-  document.querySelector("#singleProductPurchaseBox input").value = "";
+  document.querySelector("#singleProductQuantityInput").value = 1;
 
   document.querySelector("#singleProductView").showModal();
 }
@@ -505,8 +533,14 @@ function cartView() {
     thumbnail.classList.add("thumbnail");
 
     removeButton.textContent = "−";
-    removeButton.setAttribute("aria-label", `Decrease quantity of ${product.title}`);
-    addButton.setAttribute("aria-label", `Increase quantity of ${product.title}`);
+    removeButton.setAttribute(
+      "aria-label",
+      `Decrease quantity of ${product.title}`,
+    );
+    addButton.setAttribute(
+      "aria-label",
+      `Increase quantity of ${product.title}`,
+    );
     removeButton.addEventListener("click", () => {
       cart.splice(
         cart.findLastIndex((item) => item.id === product.id),
@@ -574,18 +608,9 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelector("#minPrice").addEventListener("input", browseView);
   document.querySelector("#maxPrice").addEventListener("input", browseView);
   document.querySelector("#sortSelect").addEventListener("change", browseView);
-  document.querySelector("#clearAll").addEventListener("click", () => {
-    document.querySelector("#sortSelect").value = "";
-    document
-      .querySelectorAll("#categoryFilters input")
-      .forEach((input) => (input.checked = false));
-    document.querySelector("#ratingSlider").value = 1;
-    document.querySelector("#minPrice").value = "";
-    document.querySelector("#maxPrice").value = "";
-    sidebarSearch.value = "";
-    updateRatingDisplay();
-    browseView();
-  });
+  document
+    .querySelector("#clearAll")
+    .addEventListener("click", clearAllFilters);
   cartButton.addEventListener("click", cartView);
   const aboutDialog = document.querySelector("#aboutDialog");
   const closeAbout = document.querySelector("#closeAbout");
@@ -631,7 +656,13 @@ document.addEventListener("DOMContentLoaded", () => {
     .querySelector("#singleProductImageBack")
     .addEventListener("click", () => showProductImage(-1));
   document
-    .querySelector("#singleProductPurchaseBox button")
+    .querySelector("#singleProductQuantityDown")
+    .addEventListener("click", () => changeSingleProductQuantity(-1));
+  document
+    .querySelector("#singleProductQuantityUp")
+    .addEventListener("click", () => changeSingleProductQuantity(1));
+  document
+    .querySelector("#singleProductAddButton")
     .addEventListener("click", addSingleProductToCart);
   const singleProductView = document.querySelector("#singleProductView");
   singleProductView.addEventListener("click", (e) => {
