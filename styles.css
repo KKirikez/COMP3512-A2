@@ -128,9 +128,24 @@ body {
 }
 
 #logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 1rem;
+  cursor: pointer;
+}
+
+#logo img {
   width: 2.5rem;
   height: 2.5rem;
-  cursor: pointer;
+}
+
+#logo span {
+  font-weight: 900;
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 #navbar {
@@ -210,6 +225,12 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 1.25rem;
+}
+
+#titleLogo {
+  width: 5rem;
+  height: 5rem;
 }
 
 #titleBox h2 {
