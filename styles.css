@@ -3,14 +3,18 @@ body {
   --footer-height: 3rem;
   --store-title-size: 3.5rem;
   --heading-size: calc(var(--store-title-size) * 2 / 3);
-  font-family:
-    ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", "Courier New",
-    monospace;
+  font-family: "Archivo", "Arial Black", Arial, sans-serif;
   height: 100vh;
   margin: 0;
   display: flex;
   flex-direction: column;
   background-color: #f2eee6;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
 }
 
 hr {
