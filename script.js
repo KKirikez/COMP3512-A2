@@ -120,6 +120,7 @@ function buildCategoryFilters() {
   getCategories().forEach((category) => {
     const label = document.createElement("label");
     const checkbox = document.createElement("input");
+    checkbox.classList.add("filterCheckbox");
     checkbox.type = "checkbox";
     checkbox.value = category;
     checkbox.addEventListener("change", browseView);

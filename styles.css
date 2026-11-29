@@ -651,6 +651,13 @@ hr {
   height: 20px;
 }
 
+.filterCheckbox {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 0px;
+  accent-color: #e24a28;
+}
+
 .productImage {
   box-sizing: border-box;
   width: 100%;
