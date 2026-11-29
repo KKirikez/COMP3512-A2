@@ -402,9 +402,12 @@ function showSingleProduct(product) {
 
   const categories = document.querySelector("#singleProductCategories");
   categories.innerHTML = "";
-  product.tags.forEach((tag) => {
+  const labels = [
+    ...new Set([product.category, ...product.tags].map(formatCategory)),
+  ];
+  labels.forEach((label) => {
     const tagText = document.createElement("p");
-    tagText.textContent = formatCategory(tag);
+    tagText.textContent = label;
     categories.appendChild(tagText);
   });
 
