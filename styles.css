@@ -395,6 +395,8 @@ hr {
   height: 1.5rem;
 }
 
+/* I remembered activeNav from my internship, this link was a refresher */
+/* https://stackoverflow.com/questions/20506797/active-nav-link */
 #navbar button.activeNav {
   background-color: black;
   color: white;
