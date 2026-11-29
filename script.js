@@ -840,7 +840,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   quantityInput.addEventListener("input", () => {
     console.log(quantityInput.value);
     quantityInput.value = quantityInput.value.replace(/[^0-9.]/g, "");
-    // Code was taken from https://stackoverflow.com/questions/4572194/regex-to-replace-everything-except-numbers-and-a-decimal-point
+    // Regex code was taken from https://stackoverflow.com/questions/4572194/regex-to-replace-everything-except-numbers-and-a-decimal-point
   });
   document
     .querySelector("#singleProductAddButton")
