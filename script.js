@@ -196,10 +196,8 @@ function renderFilterChips() {
     const chip = document.createElement("button");
     chip.classList.add("filterChip");
     chip.textContent = text;
-    chip.setAttribute("aria-label", `Remove filter ${text}`);
     const cross = document.createElement("span");
     cross.textContent = "×";
-    cross.setAttribute("aria-hidden", "true");
     chip.appendChild(cross);
     chip.addEventListener("click", () => {
       remove();
@@ -592,8 +590,6 @@ function showProductTab(tab) {
 
   specsTab.classList.toggle("activeTab", showSpecs);
   reviewsTab.classList.toggle("activeTab", !showSpecs);
-  specsTab.setAttribute("aria-selected", showSpecs);
-  reviewsTab.setAttribute("aria-selected", !showSpecs);
 
   document
     .querySelector("#singleProductSpecs")
@@ -708,14 +704,6 @@ function cartView() {
     thumbnail.classList.add("thumbnail");
 
     removeButton.textContent = "−";
-    removeButton.setAttribute(
-      "aria-label",
-      `Decrease quantity of ${product.title}`,
-    );
-    addButton.setAttribute(
-      "aria-label",
-      `Increase quantity of ${product.title}`,
-    );
     removeButton.addEventListener("click", () => {
       cart.splice(
         cart.findLastIndex((item) => item.id === product.id),

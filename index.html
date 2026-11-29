@@ -59,7 +59,7 @@
               aria-controls="nameSection"
             >
               <span>Name</span
-              ><span class="accordionSign" aria-hidden="true"></span>
+              ><span class="accordionSign"></span>
             </button>
             <div id="nameSection" class="accordionBody">
               <input id="sidebarSearch" type="text" placeholder="Search" />
@@ -71,7 +71,7 @@
               aria-controls="categorySection"
             >
               <span>Category</span
-              ><span class="accordionSign" aria-hidden="true"></span>
+              ><span class="accordionSign"></span>
             </button>
             <div id="categorySection" class="accordionBody">
               <div id="categoryFilters"></div>
@@ -83,7 +83,7 @@
               aria-controls="ratingSection"
             >
               <span>Rating</span
-              ><span class="accordionSign" aria-hidden="true"></span>
+              ><span class="accordionSign"></span>
             </button>
             <div id="ratingSection" class="accordionBody">
               <div id="ratingSliderBox">
@@ -94,7 +94,6 @@
                   max="5"
                   step="1"
                   value="1"
-                  aria-label="Minimum rating"
                 />
                 <div id="ratingTrack">
                   <span class="ratingTick" style="--pos: 0"></span>
@@ -114,7 +113,7 @@
               aria-controls="priceSection"
             >
               <span>Price</span
-              ><span class="accordionSign" aria-hidden="true"></span>
+              ><span class="accordionSign"></span>
             </button>
             <div id="priceSection" class="accordionBody">
               <div id="priceFilters">
@@ -169,7 +168,7 @@
         </div>
       </div>
       <dialog id="singleProductView">
-        <button id="closeSingleProduct" aria-label="Close">×</button>
+        <button id="closeSingleProduct">×</button>
         <div id="singleProduct">
           <div id="singleProductBreadcrumb"></div>
           <div id="singleProductInfo">
@@ -177,10 +176,10 @@
               <img id="singleProductImage" />
               <span id="singleProductImageIndex"></span>
               <div id="singleProductImageControls">
-                <button id="singleProductImageBack" aria-label="Previous image">
+                <button id="singleProductImageBack">
                   <img src="assets/arrow_back.svg" alt="" />
                 </button>
-                <button id="singleProductImageNext" aria-label="Next image">
+                <button id="singleProductImageNext">
                   <img src="assets/arrow_forward.svg" alt="" />
                 </button>
               </div>
@@ -202,7 +201,6 @@
                     <button
                       id="singleProductQuantityDown"
                       class="qtyButton"
-                      aria-label="Decrease quantity"
                     >
                       −
                     </button>
@@ -216,7 +214,6 @@
                     <button
                       id="singleProductQuantityUp"
                       class="qtyButton"
-                      aria-label="Increase quantity"
                     >
                       +
                     </button>
@@ -227,27 +224,21 @@
             </div>
           </div>
           <div>
-            <div id="singleProductTabs" role="tablist">
+            <div id="singleProductTabs">
               <button
                 id="specsTab"
                 class="productTab activeTab"
-                role="tab"
-                aria-selected="true"
-                aria-controls="singleProductSpecs"
               >
                 Specifications
               </button>
               <button
                 id="reviewsTab"
                 class="productTab"
-                role="tab"
-                aria-selected="false"
-                aria-controls="singleProductReviews"
               >
                 Reviews
               </button>
             </div>
-            <div id="singleProductSpecs" class="productPanel" role="tabpanel">
+            <div id="singleProductSpecs" class="productPanel">
               <dl id="specList">
                 <div class="specRow">
                   <dt>Weight</dt>
@@ -282,7 +273,6 @@
             <div
               id="singleProductReviews"
               class="productPanel hidden"
-              role="tabpanel"
             >
               <ul id="reviewList"></ul>
             </div>
@@ -382,7 +372,7 @@
       </p>
       <button id="closeAbout"><h3>CLOSE</h3></button>
     </dialog>
-    <div id="toast" role="status"></div>
+    <div id="toast"></div>
     <footer>
       <h3>
         Like the site? Then you'll love the source code:
