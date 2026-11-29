@@ -177,8 +177,74 @@
               </div>
             </div>
           </div>
-          <div id="singleProductSpecs"></div>
-          <div id="singleProductReviews"></div>
+          <div id="singleProductDetails">
+            <div id="singleProductTabs" role="tablist">
+              <button
+                id="specsTab"
+                class="productTab activeTab"
+                role="tab"
+                aria-selected="true"
+                aria-controls="singleProductSpecs"
+              >
+                Specifications
+              </button>
+              <button
+                id="reviewsTab"
+                class="productTab"
+                role="tab"
+                aria-selected="false"
+                aria-controls="singleProductReviews"
+              >
+                Reviews
+              </button>
+            </div>
+            <div id="singleProductSpecs" class="productPanel" role="tabpanel">
+              <dl id="specList">
+                <div class="specRow">
+                  <dt>Weight</dt>
+                  <dd id="specWeight">Weight</dd>
+                </div>
+                <div class="specRow">
+                  <dt>Dimensions</dt>
+                  <dd id="specDimensions">W / H / D</dd>
+                </div>
+                <div class="specRow">
+                  <dt>Warranty</dt>
+                  <dd id="specWarranty">Warranty</dd>
+                </div>
+                <div class="specRow">
+                  <dt>Shipping</dt>
+                  <dd id="specShipping">Shipping</dd>
+                </div>
+                <div class="specRow">
+                  <dt>Returns</dt>
+                  <dd id="specReturns">Return policy</dd>
+                </div>
+                <div class="specRow">
+                  <dt>Minimum order</dt>
+                  <dd id="specMinimumOrder">Units</dd>
+                </div>
+              </dl>
+            </div>
+            <div
+              id="singleProductReviews"
+              class="productPanel hidden"
+              role="tabpanel"
+            >
+              <ul id="reviewList">
+                <li class="review">
+                  <div class="reviewAuthor">
+                    <span class="reviewName">Reviewer name</span>
+                    <span class="reviewDate">Date</span>
+                  </div>
+                  <div class="reviewBody">
+                    <div class="reviewStars"></div>
+                    <p class="reviewComment">Comment</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
       </dialog>
       <div id="shoppingCartView" class="view hidden">
